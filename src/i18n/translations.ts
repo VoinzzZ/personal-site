@@ -13,13 +13,6 @@ export const translations = {
       openMenu: "Open navigation menu",
       closeMenu: "Close navigation menu",
     },
-    visitor: {
-      title: "Visitors Detail",
-      mobileTitle: "VISITOR",
-      uptime: "Uptime",
-      status: "Status",
-      online: "ONLINE",
-    },
     hero: {
       eyebrow: "Portfolio",
       roles: ["Software Engineer", "Full Stack Developer", "Network Engineer"],
@@ -120,13 +113,6 @@ export const translations = {
       contact: "Kontak",
       openMenu: "Buka menu navigasi",
       closeMenu: "Tutup menu navigasi",
-    },
-    visitor: {
-      title: "Detail Pengunjung",
-      mobileTitle: "PENGUNJUNG",
-      uptime: "Durasi",
-      status: "Status",
-      online: "ONLINE",
     },
     hero: {
       eyebrow: "Portofolio",

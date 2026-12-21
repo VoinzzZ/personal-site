@@ -52,9 +52,7 @@ export default function AboutSection() {
                     </span>
                     <span>{skill.name}</span>
                   </span>
-                  <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider">
-                    core
-                  </span>
+
                 </li>
               ))}
             </ul>

@@ -47,7 +47,7 @@ export default async function RootLayout({
       style={{ colorScheme: theme }}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth${theme === "dark" ? " dark" : ""}`}
     >
-      <body className="min-h-full bg-background text-foreground antialiased relative transition-colors duration-200">
+      <body className="min-h-full bg-background text-foreground antialiased relative transition-colors duration-200 overflow-x-clip">
         <ThemeProvider initialTheme={theme}>
           <LanguageProvider initialLanguage={language}>
             <ReadingProgress />

@@ -29,7 +29,10 @@ export default function CareersSection() {
               const isLast = idx === experiences.length - 1;
 
               return (
-                <li key={idx} className="relative pl-8 sm:pl-10">
+                <li
+                  key={idx}
+                  className={`relative pl-8 sm:pl-10 ${isLast ? "pb-0" : "pb-12"}`}
+                >
                   {/* Timeline rail bounded strictly between first and last node */}
                   {!isFirst && (
                     <span
@@ -52,8 +55,8 @@ export default function CareersSection() {
                     delay={Math.min(idx, 4) * 0.06}
                     className={
                       isLast
-                        ? "pb-0"
-                        : "pb-10 mb-10 border-b border-border/60"
+                        ? ""
+                        : "pb-8 border-b border-border/60"
                     }
                   >
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">

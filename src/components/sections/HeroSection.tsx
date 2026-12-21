@@ -24,10 +24,10 @@ export default function HeroSection() {
       id="hero"
       className="relative -mx-4 sm:-mx-6 lg:-mx-8 -mt-6 px-4 sm:px-6 lg:px-8 pt-24 pb-20 sm:pt-32 sm:pb-28 min-h-0 sm:min-h-[calc(100vh-3.5rem)] flex items-center"
     >
-      {/* Single subtle brand tint — scoped strictly to Hero */}
+      {/* Single subtle brand tint — full-bleed across viewport, scoped strictly to Hero */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute top-0 bottom-0 left-1/2 w-screen -translate-x-1/2"
         style={{
           background:
             "radial-gradient(ellipse 68% 62% at 18% 22%, var(--brand-soft), transparent 72%)",

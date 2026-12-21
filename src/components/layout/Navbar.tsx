@@ -1,85 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
 import { navItems } from "@/constants";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import LanguageToggle from "./LanguageToggle";
 import ThemeToggle from "./ThemeToggle";
-
-function formatTime(seconds: number): string {
-  const h = Math.floor(seconds / 3600);
-  const m = Math.floor((seconds % 3600) / 60);
-  const s = seconds % 60;
-  return [h, m, s].map((v) => String(v).padStart(2, "0")).join(":");
-}
-
-function VisitorDetails() {
-  const { messages } = useLanguage();
-  const [ip, setIp] = useState<string>("—");
-  const [loading, setLoading] = useState(true);
-  const [uptime, setUptime] = useState(0);
-
-  useEffect(() => {
-    fetch("https://api.ipify.org?format=json")
-      .then((r) => {
-        if (!r.ok) throw new Error("Failed to fetch");
-        return r.json();
-      })
-      .then((d) => {
-        setIp(d.ip);
-        setLoading(false);
-      })
-      .catch(() => {
-        setIp("—");
-        setLoading(false);
-      });
-  }, []);
-
-  useEffect(() => {
-    const start = Date.now();
-    const id = setInterval(() => {
-      setUptime(Math.floor((Date.now() - start) / 1000));
-    }, 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  return (
-    <div className="hidden md:flex items-center gap-4 leading-tight font-mono select-none">
-      <span className="text-sm font-medium text-foreground tracking-wide">
-        {messages.visitor.title}
-      </span>
-      <div className="flex items-center gap-4">
-        <div className="flex items-center gap-1.5">
-          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-            {messages.visitor.uptime}
-          </span>
-          <span className="text-foreground font-medium">{formatTime(uptime)}</span>
-        </div>
-        <div className="w-px h-5 bg-border" />
-        <div className="flex items-center gap-1.5">
-          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">IP</span>
-          <span
-            className={`font-medium ${loading ? "text-muted-foreground" : "text-foreground"}`}
-          >
-            {loading ? "..." : ip}
-          </span>
-        </div>
-        <div className="w-px h-5 bg-border" />
-        <div className="flex items-center gap-1.5">
-          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-            {messages.visitor.status}
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-foreground font-medium">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse" aria-hidden="true" />
-            {messages.visitor.online}
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function Navbar() {
   const { messages } = useLanguage();
@@ -89,6 +17,8 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
+    if (pathname !== "/") return;
+
     const sectionIds = navItems
       .filter((item) => item.sectionId)
       .map((item) => item.sectionId!);
@@ -110,7 +40,7 @@ export default function Navbar() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   // Track pending scroll after client-side nav to home
   const [pendingSection, setPendingSection] = useState<string | null>(null);
@@ -148,62 +78,77 @@ export default function Navbar() {
         <div className="w-full">
           <div className="flex items-center justify-between h-12 md:h-14 px-4 sm:px-6 lg:px-8">
             <div className="shrink-0">
-              <VisitorDetails />
-              <span className="md:hidden text-sm font-medium text-foreground tracking-wide select-none">
-                {messages.visitor.mobileTitle}
-              </span>
+              <Link
+                href="/"
+                onClick={(e) => {
+                  setMenuOpen(false);
+                  if (pathname === "/") {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }
+                }}
+                className="font-sans text-sm sm:text-base font-semibold tracking-tight text-foreground hover:text-brand-strong transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                Antony <span className="text-muted-foreground font-normal">Kurniawan</span>
+              </Link>
             </div>
 
             {/* Desktop nav items */}
-            <div className="hidden md:flex items-center gap-4 lg:gap-6">
+            <div className="hidden md:flex items-center gap-5 lg:gap-7">
               {navItems.map((item) => {
-                const isActive = item.sectionId
-                  ? activeSection === item.sectionId
-                  : false;
+                const isActive =
+                  item.sectionId && pathname === "/"
+                    ? activeSection === item.sectionId
+                    : pathname === item.href ||
+                      (item.href !== "/" && pathname.startsWith(`${item.href}/`));
+
                 const label = item.sectionId
                   ? messages.nav[item.sectionId as keyof typeof messages.nav]
                   : item.name;
 
-                const navItem = item.sectionId ? (
+                const baseClass =
+                  "relative py-1.5 px-1 text-sm font-medium transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+                const stateClass = isActive
+                  ? "text-foreground"
+                  : "text-muted-foreground hover:text-foreground after:absolute after:bottom-0 after:left-1 after:right-1 after:h-px after:bg-foreground/35 after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-200 after:ease-[cubic-bezier(0.16,1,0.3,1)]";
+
+                const indicator = isActive && (
+                  <motion.span
+                    layoutId="nav-active-line"
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-1 right-1 h-0.5 bg-brand-strong"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : {
+                            type: "spring",
+                            stiffness: 400,
+                            damping: 35,
+                            mass: 0.8,
+                          }
+                    }
+                  />
+                );
+
+                return item.sectionId ? (
                   <button
                     key={item.name}
                     onClick={() => scrollToSection(item.sectionId!)}
-                    className={`relative rounded-md px-2.5 py-1 text-sm font-normal transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                      isActive
-                        ? "text-brand-foreground font-medium"
-                        : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-                    }`}
+                    className={`${baseClass} ${stateClass}`}
                   >
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-active-pill"
-                        aria-hidden="true"
-                        className="absolute inset-0 rounded-md bg-brand-strong"
-                        transition={
-                          prefersReducedMotion
-                            ? { duration: 0 }
-                            : {
-                                type: "spring",
-                                stiffness: 400,
-                                damping: 35,
-                                mass: 0.8,
-                              }
-                        }
-                      />
-                    )}
-                    <span className="relative z-10">{label}</span>
+                    <span>{label}</span>
+                    {indicator}
                   </button>
                 ) : (
                   <a
                     key={item.name}
                     href={item.href}
-                    className="rounded-md px-2.5 py-1 text-sm font-normal text-muted-foreground transition-colors duration-150 hover:text-foreground hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    className={`${baseClass} ${stateClass}`}
                   >
-                    {label}
+                    <span>{label}</span>
+                    {indicator}
                   </a>
                 );
-
-                return navItem;
               })}
               <div className="flex items-center gap-2 ml-1">
                 <LanguageToggle />
@@ -264,29 +209,41 @@ export default function Navbar() {
             className="flex flex-col items-center gap-6"
             onClick={(e) => e.stopPropagation()}
           >
-            {navItems.map((item) => (
-              <div key={item.name}>
-                {item.sectionId ? (
-                  <button
-                    onClick={() => scrollToSection(item.sectionId!)}
-                    className={`text-xl font-mono font-medium rounded-md px-4 py-1.5 transition-colors cursor-pointer ${
-                      activeSection === item.sectionId
-                        ? "bg-brand-strong text-brand-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {messages.nav[item.sectionId as keyof typeof messages.nav]}
-                  </button>
-                ) : (
-                  <a
-                    href={item.href}
-                    className="block text-xl font-mono font-medium text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {item.name}
-                  </a>
-                )}
-              </div>
-            ))}
+            {navItems.map((item) => {
+              const isActive =
+                item.sectionId && pathname === "/"
+                  ? activeSection === item.sectionId
+                  : pathname === item.href ||
+                    (item.href !== "/" && pathname.startsWith(`${item.href}/`));
+
+              return (
+                <div key={item.name}>
+                  {item.sectionId ? (
+                    <button
+                      onClick={() => scrollToSection(item.sectionId!)}
+                      className={`text-xl font-mono font-medium transition-colors cursor-pointer ${
+                        isActive
+                          ? "text-brand-strong underline underline-offset-8 decoration-2"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {messages.nav[item.sectionId as keyof typeof messages.nav]}
+                    </button>
+                  ) : (
+                    <a
+                      href={item.href}
+                      className={`block text-xl font-mono font-medium transition-colors ${
+                        isActive
+                          ? "text-brand-strong underline underline-offset-8 decoration-2"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {item.name}
+                    </a>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       )}

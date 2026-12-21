@@ -2,9 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { motion, useReducedMotion } from "motion/react";
 import { navItems } from "@/constants";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import LanguageToggle from "./LanguageToggle";
+import ThemeToggle from "./ThemeToggle";
 
 function formatTime(seconds: number): string {
   const h = Math.floor(seconds / 3600);
@@ -20,7 +22,6 @@ function VisitorDetails() {
   const [uptime, setUptime] = useState(0);
 
   useEffect(() => {
-    setLoading(true);
     fetch("https://api.ipify.org?format=json")
       .then((r) => {
         if (!r.ok) throw new Error("Failed to fetch");
@@ -46,31 +47,32 @@ function VisitorDetails() {
 
   return (
     <div className="hidden md:flex items-center gap-4 leading-tight font-mono select-none">
-      <span className="text-sm font-medium text-cyan-400 tracking-wide">
+      <span className="text-sm font-medium text-foreground tracking-wide">
         {messages.visitor.title}
       </span>
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-1.5">
-          <span className="text-[10px] uppercase tracking-wider text-gray-500">
+          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
             {messages.visitor.uptime}
           </span>
-          <span className="text-white font-medium">{formatTime(uptime)}</span>
+          <span className="text-foreground font-medium">{formatTime(uptime)}</span>
         </div>
-        <div className="w-px h-5 bg-white/10" />
+        <div className="w-px h-5 bg-border" />
         <div className="flex items-center gap-1.5">
-          <span className="text-[10px] uppercase tracking-wider text-gray-500">IP</span>
+          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">IP</span>
           <span
-            className={`font-medium ${loading ? "text-gray-500" : "text-purple-400"}`}
+            className={`font-medium ${loading ? "text-muted-foreground" : "text-foreground"}`}
           >
             {loading ? "..." : ip}
           </span>
         </div>
-        <div className="w-px h-5 bg-white/10" />
+        <div className="w-px h-5 bg-border" />
         <div className="flex items-center gap-1.5">
-          <span className="text-[10px] uppercase tracking-wider text-gray-500">
+          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
             {messages.visitor.status}
           </span>
-          <span className="text-green-400 font-medium animate-pulse">
+          <span className="inline-flex items-center gap-1.5 text-foreground font-medium">
+            <span className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse" aria-hidden="true" />
             {messages.visitor.online}
           </span>
         </div>
@@ -81,6 +83,7 @@ function VisitorDetails() {
 
 export default function Navbar() {
   const { messages } = useLanguage();
+  const prefersReducedMotion = useReducedMotion();
   const router = useRouter();
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState<string | null>(null);
@@ -114,20 +117,13 @@ export default function Navbar() {
 
   useEffect(() => {
     if (pendingSection && pathname === "/") {
-      const el = document.getElementById(pendingSection);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      const id = setTimeout(() => {
+        document
+          .getElementById(pendingSection)
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
         setPendingSection(null);
-      } else {
-        // Retry once if element not yet rendered
-        const id = setTimeout(() => {
-          document
-            .getElementById(pendingSection)
-            ?.scrollIntoView({ behavior: "smooth", block: "start" });
-          setPendingSection(null);
-        }, 300);
-        return () => clearTimeout(id);
-      }
+      }, 100);
+      return () => clearTimeout(id);
     }
   }, [pathname, pendingSection]);
 
@@ -148,18 +144,18 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="w-full border-b border-white/10 bg-[#1e1e1e]/80 backdrop-blur-md sticky top-0 z-50 font-mono text-xs md:text-sm">
+      <nav className="w-full border-b border-border bg-background/85 backdrop-blur-md sticky top-0 z-50 font-mono text-xs md:text-sm">
         <div className="w-full">
           <div className="flex items-center justify-between h-12 md:h-14 px-4 sm:px-6 lg:px-8">
             <div className="shrink-0">
               <VisitorDetails />
-              <span className="md:hidden text-sm font-medium text-cyan-400 tracking-wide select-none">
+              <span className="md:hidden text-sm font-medium text-foreground tracking-wide select-none">
                 {messages.visitor.mobileTitle}
               </span>
             </div>
 
             {/* Desktop nav items */}
-            <div className="hidden md:flex items-center gap-5 lg:gap-7">
+            <div className="hidden md:flex items-center gap-4 lg:gap-6">
               {navItems.map((item) => {
                 const isActive = item.sectionId
                   ? activeSection === item.sectionId
@@ -172,19 +168,36 @@ export default function Navbar() {
                   <button
                     key={item.name}
                     onClick={() => scrollToSection(item.sectionId!)}
-                    className={`text-sm font-normal transition-all hover:text-cyan-400 cursor-pointer ${
+                    className={`relative rounded-md px-2.5 py-1 text-sm font-normal transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                       isActive
-                        ? "text-cyan-400 drop-shadow-[0_0_6px_#22d3ee]"
-                        : "text-gray-400"
+                        ? "text-brand-foreground font-medium"
+                        : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                     }`}
                   >
-                    {label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-md bg-brand-strong"
+                        transition={
+                          prefersReducedMotion
+                            ? { duration: 0 }
+                            : {
+                                type: "spring",
+                                stiffness: 400,
+                                damping: 35,
+                                mass: 0.8,
+                              }
+                        }
+                      />
+                    )}
+                    <span className="relative z-10">{label}</span>
                   </button>
                 ) : (
                   <a
                     key={item.name}
                     href={item.href}
-                    className="text-sm font-normal text-gray-400 transition-all hover:text-cyan-400 hover:drop-shadow-[0_0_6px_#22d3ee]"
+                    className="rounded-md px-2.5 py-1 text-sm font-normal text-muted-foreground transition-colors duration-150 hover:text-foreground hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >
                     {label}
                   </a>
@@ -192,13 +205,17 @@ export default function Navbar() {
 
                 return navItem;
               })}
-              <LanguageToggle className="ml-1" />
+              <div className="flex items-center gap-2 ml-1">
+                <LanguageToggle />
+                <ThemeToggle />
+              </div>
             </div>
 
             <div className="flex items-center gap-2 md:hidden">
               <LanguageToggle />
+              <ThemeToggle />
               <button
-                className="p-2 text-gray-400 hover:text-cyan-400 transition-colors"
+                className="p-2 text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-md"
                 onClick={() => setMenuOpen(!menuOpen)}
                 aria-label={menuOpen ? messages.nav.closeMenu : messages.nav.openMenu}
               >
@@ -240,7 +257,7 @@ export default function Navbar() {
       {/* Mobile menu modal overlay */}
       {menuOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-md flex md:hidden flex-col items-center justify-center"
+          className="fixed inset-0 z-40 bg-background/95 backdrop-blur-md flex md:hidden flex-col items-center justify-center"
           onClick={() => setMenuOpen(false)}
         >
           <div
@@ -252,8 +269,10 @@ export default function Navbar() {
                 {item.sectionId ? (
                   <button
                     onClick={() => scrollToSection(item.sectionId!)}
-                    className={`text-xl font-mono font-medium transition-colors hover:text-cyan-400 cursor-pointer ${
-                      activeSection === item.sectionId ? "text-cyan-400" : "text-gray-300"
+                    className={`text-xl font-mono font-medium rounded-md px-4 py-1.5 transition-colors cursor-pointer ${
+                      activeSection === item.sectionId
+                        ? "bg-brand-strong text-brand-foreground"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {messages.nav[item.sectionId as keyof typeof messages.nav]}
@@ -261,7 +280,7 @@ export default function Navbar() {
                 ) : (
                   <a
                     href={item.href}
-                    className="block text-xl font-mono font-medium text-gray-300 transition-colors hover:text-cyan-400"
+                    className="block text-xl font-mono font-medium text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {item.name}
                   </a>

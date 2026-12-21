@@ -5,14 +5,15 @@ import { cookies } from "next/headers";
 import { Metadata } from "next";
 import { findPostBySlug, getPosts } from "@/lib/blog";
 import { CustomMDX } from "@/components/shared/MdxRenderer";
-import type { Language } from "@/i18n/translations";
-import TerminalPrompt from "./TerminalPrompt";
+import { translations, type Language } from "@/i18n/translations";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
-function resolveLanguage(cookieStore: Awaited<ReturnType<typeof cookies>>): Language {
+function resolveLanguage(
+  cookieStore: Awaited<ReturnType<typeof cookies>>,
+): Language {
   return cookieStore.get("preferred-language")?.value === "id" ? "id" : "en";
 }
 
@@ -38,6 +39,7 @@ export default async function JournalDetailPage({ params }: Props) {
   const { slug } = await params;
   const cookieStore = await cookies();
   const language = resolveLanguage(cookieStore);
+  const messages = translations[language];
   const post = findPostBySlug(slug, language);
 
   if (!post) {
@@ -45,112 +47,72 @@ export default async function JournalDetailPage({ params }: Props) {
   }
 
   const tagColors: Record<string, string> = {
-    "Node.js": "text-cyan-400 border-cyan-500/30",
-    Go: "text-blue-400 border-blue-500/30",
-    Fullstack: "text-green-400 border-green-500/30",
+    "Node.js": "bg-foreground text-background border-foreground",
+    Go: "bg-secondary text-foreground border-input",
+    Fullstack: "bg-card text-foreground border-foreground/40",
   };
+
+  const backLink = (
+    <Link
+      href="/journals"
+      className="inline-flex items-center gap-1.5 font-sans text-sm text-foreground underline underline-offset-4 decoration-border hover:text-brand-strong hover:decoration-brand-strong transition-colors"
+    >
+      <span aria-hidden="true">←</span>
+      <span>{messages.journals.backList}</span>
+    </Link>
+  );
 
   return (
     <article className="min-h-screen py-10 sm:py-20 px-4">
-      <div className="max-w-5xl mx-auto">
-        {/* Back link — desktop di atas */}
-        <div className="hidden md:block mb-10">
-          <Link
-            href="/journals"
-            className="inline-flex items-center gap-1 font-mono text-sm text-cyan-400 transition-colors subtle-blink"
-          >
-            <span className="text-cyan-400">root@personal-site:~/journals$</span>
-            <span className="text-white">ls</span>
-            <span className="text-cyan-400"> →</span>
-          </Link>
-        </div>
+      <div className="max-w-3xl mx-auto">
+        <div className="hidden md:block mb-10">{backLink}</div>
 
-        {/* Header di luar terminal */}
-        <div className="mb-10">
-          <div className="flex flex-wrap items-center gap-3 mb-3">
-            <span className="text-xs font-mono text-gray-500">
-              {new Date(post.metadata.publishedAt).toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
+        <header className="mb-10 pb-8 border-b border-border/70">
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <span className="text-xs font-mono text-muted-foreground">
+              {new Date(post.metadata.publishedAt).toLocaleDateString(
+                language === "id" ? "id-ID" : "en-US",
+                {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                },
+              )}
             </span>
-            <span className="text-gray-600">/</span>
+            <span className="text-muted-foreground">·</span>
             <span
               className={`text-xs font-mono px-2 py-0.5 rounded border ${
-                tagColors[post.metadata.tag] || "text-gray-400 border-gray-600"
+                tagColors[post.metadata.tag] ||
+                "text-muted-foreground border-input bg-secondary"
               }`}
             >
               {post.metadata.tag}
             </span>
           </div>
-          <h1 className="text-xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white font-mono leading-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground font-sans leading-tight">
             {post.metadata.title}
           </h1>
-        </div>
+        </header>
 
-        {/* Featured image di luar terminal — LCP candidate */}
         {post.metadata.image && (
-          <div className="mb-10 relative w-full aspect-video overflow-hidden rounded-lg border border-white/10">
+          <div className="mb-10 relative w-full aspect-video overflow-hidden rounded-lg bg-secondary">
             <Image
               src={post.metadata.image}
               alt={post.metadata.title}
               fill
               priority
-              sizes="(max-width: 768px) 100vw, 896px"
+              sizes="(max-width: 768px) 100vw, 768px"
               className="object-cover"
             />
           </div>
         )}
 
-        {/* macOS-style terminal window — hanya teks */}
-        <div className="border border-white/10 rounded-lg overflow-hidden bg-[#1a1a1a]">
-          {/* Title bar */}
-          <div className="flex items-center gap-1.5 px-4 py-3 bg-[#252525] border-b border-white/10">
-            <span className="w-3 h-3 rounded-full bg-red-500" />
-            <span className="w-3 h-3 rounded-full bg-yellow-500" />
-            <span className="w-3 h-3 rounded-full bg-green-500" />
-            <span className="ml-4 text-xs text-gray-500 font-mono">
-              {post.slug}.md — terminal
-            </span>
-          </div>
-
-          {/* Terminal body */}
-          <div className="px-4 sm:px-6 md:px-10 py-6 md:py-8">
-            {/* Prompt line */}
-            <div className="font-mono text-sm md:text-base mb-6">
-              <TerminalPrompt />
-              <span className="text-gray-400"> cat {post.slug}.md</span>
-            </div>
-
-            {/* Content */}
-            <CustomMDX source={post.content} />
-          </div>
+        <div className="py-2">
+          <CustomMDX source={post.content} />
         </div>
 
-        {/* Back link — desktop di bawah terminal */}
-        <div className="hidden md:flex justify-end mt-8">
-          <Link
-            href="/journals"
-            className="inline-flex items-center gap-1 font-mono text-sm text-cyan-400 transition-colors subtle-blink"
-          >
-            <span className="text-cyan-400">root@personal-site:~/journals$</span>
-            <span className="text-white">ls</span>
-            <span className="text-cyan-400"> →</span>
-          </Link>
-        </div>
-
-        {/* Back link — mobile di bawah */}
-        <div className="mt-8 text-center md:hidden">
-          <Link
-            href="/journals"
-            className="inline-flex items-center gap-1 font-mono text-sm text-cyan-400 transition-colors subtle-blink"
-          >
-            <span className="text-cyan-400">root@personal-site:~/journals$</span>
-            <span className="text-white">ls</span>
-            <span className="text-cyan-400"> →</span>
-          </Link>
-        </div>
+        <div className="hidden md:flex justify-end mt-8">{backLink}</div>
+        <div className="mt-8 text-center md:hidden">{backLink}</div>
       </div>
     </article>
   );

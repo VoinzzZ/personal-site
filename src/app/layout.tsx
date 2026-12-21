@@ -4,11 +4,11 @@ import { cookies } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Navbar from "@/components/layout/Navbar";
+import ReadingProgress from "@/components/layout/ReadingProgress";
 import Footer from "@/components/layout/Footer";
-import BootLoader from "@/components/ui/BootLoader";
 import ChatWidget from "@/components/chat/ChatWidget";
-import { FlickeringGrid } from "@/components/magicui/FlickeringGrid";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
+import { ThemeProvider, type Theme } from "@/components/theme/ThemeProvider";
 import type { Language } from "@/i18n/translations";
 import "./globals.css";
 
@@ -38,23 +38,19 @@ export default async function RootLayout({
   const cookieStore = await cookies();
   const language: Language =
     cookieStore.get("preferred-language")?.value === "id" ? "id" : "en";
+  const theme: Theme =
+    cookieStore.get("preferred-theme")?.value === "dark" ? "dark" : "light";
 
   return (
     <html
       lang={language}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth dark`}
+      style={{ colorScheme: theme }}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth${theme === "dark" ? " dark" : ""}`}
     >
-      <body className="min-h-full bg-[#121212] text-white antialiased relative">
-        <LanguageProvider initialLanguage={language}>
-          <BootLoader>
-            <FlickeringGrid
-              className="fixed inset-0 z-0 mask-[radial-gradient(1000px_circle_at_center,white,transparent)]"
-              squareSize={8}
-              gridGap={6}
-              color="#FFFFFF"
-              maxOpacity={0.15}
-              flickerChance={0.1}
-            />
+      <body className="min-h-full bg-background text-foreground antialiased relative transition-colors duration-200">
+        <ThemeProvider initialTheme={theme}>
+          <LanguageProvider initialLanguage={language}>
+            <ReadingProgress />
             <Navbar />
             <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
               {children}
@@ -63,8 +59,8 @@ export default async function RootLayout({
             <ChatWidget />
             <Analytics />
             <SpeedInsights />
-          </BootLoader>
-        </LanguageProvider>
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

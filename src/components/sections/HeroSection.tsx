@@ -1,86 +1,114 @@
 "use client";
 
-import { useState } from "react";
-import LetterGlitch from "@/components/effects/LetterGlitch";
+import { motion, useReducedMotion } from "motion/react";
 import { useLanguage } from "@/i18n/LanguageProvider";
+
+const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
 export default function HeroSection() {
   const { messages } = useLanguage();
-  const [nameDone, setNameDone] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  const itemMotion = (delay: number) => ({
+    initial: prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 },
+    animate: prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 },
+    transition: {
+      duration: prefersReducedMotion ? 0.2 : 0.4,
+      delay: prefersReducedMotion ? 0 : delay,
+      ease: EASE_OUT_EXPO,
+    },
+  });
 
   return (
     <section
       id="hero"
-      className="flex flex-col items-center justify-center min-h-0 sm:min-h-[calc(100vh-8rem)] text-center py-16 sm:py-20"
+      className="relative -mx-4 sm:-mx-6 lg:-mx-8 -mt-6 px-4 sm:px-6 lg:px-8 pt-24 pb-20 sm:pt-32 sm:pb-28 min-h-0 sm:min-h-[calc(100vh-3.5rem)] flex items-center"
     >
-      <div className="font-mono text-xs md:text-base text-gray-400 mb-4 select-none">
-        <span className="text-cyan-400">root@personal-site:~$</span> whoami
-      </div>
-
-      <LetterGlitch
-        text="ANTONY KURNIAWAN"
-        as="h1"
-        trigger="mount"
-        delayStart={2500}
-        speed={20}
-        repeatInterval={7000}
-        onComplete={() => setNameDone(true)}
-        className="text-3xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-4 font-mono leading-[1.1] md:leading-[1.05] md:tracking-tighter"
+      {/* Single subtle brand tint — scoped strictly to Hero */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 68% 62% at 18% 22%, var(--brand-soft), transparent 72%)",
+        }}
       />
 
-      <p className="text-xs sm:text-lg md:text-xl text-gray-200 font-medium tracking-wide font-sans mb-4 sm:mb-8 whitespace-nowrap sm:whitespace-normal">
-        {messages.hero.roles.map((role, index) => (
-          <span key={role}>
-            {index > 0 && <span className="text-gray-250 mx-2 font-mono">|</span>}
-            {role}
+      <div className="relative w-full max-w-5xl mx-auto text-left">
+        <motion.div
+          {...itemMotion(0)}
+          className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground mb-6"
+        >
+          <span className="h-px w-8 bg-brand" aria-hidden="true" />
+          <span>{messages.hero.eyebrow}</span>
+        </motion.div>
+
+        <motion.h1
+          {...itemMotion(0.06)}
+          className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-foreground font-sans leading-[1.02] mb-6"
+        >
+          Antony
+          <br className="hidden sm:block" />{" "}
+          Kurniawan
+        </motion.h1>
+
+        <motion.p
+          {...itemMotion(0.12)}
+          className="text-sm sm:text-lg md:text-xl text-foreground font-medium font-sans mb-4 flex flex-wrap items-center gap-x-3 gap-y-1"
+        >
+          {messages.hero.roles.map((role, index) => (
+            <span key={role} className="inline-flex items-center gap-3">
+              {index > 0 && (
+                <span className="text-muted-foreground font-mono font-normal" aria-hidden="true">
+                  /
+                </span>
+              )}
+              <span>{role}</span>
+            </span>
+          ))}
+        </motion.p>
+
+        <motion.p
+          {...itemMotion(0.18)}
+          className="text-base sm:text-lg text-muted-foreground font-sans leading-relaxed max-w-[54ch] mb-8"
+        >
+          {messages.hero.tagline}
+        </motion.p>
+
+        <motion.div
+          {...itemMotion(0.24)}
+          className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7 mb-10"
+        >
+          <a
+            href="#contact"
+            className="inline-flex items-center justify-center px-6 py-3 bg-brand-strong text-brand-foreground font-sans text-sm font-medium rounded-md hover:opacity-90 hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            {messages.hero.ctaPrimary}
+          </a>
+
+          <a
+            href="/cv.pdf"
+            download="antony_kurniawan_CV.pdf"
+            className="inline-flex items-center justify-center sm:justify-start gap-1.5 font-sans text-sm font-medium text-foreground underline underline-offset-4 decoration-border hover:text-brand-strong hover:decoration-brand-strong transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
+          >
+            <span>{messages.hero.ctaSecondary}</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </motion.div>
+
+        <motion.p
+          {...itemMotion(0.3)}
+          className="inline-flex items-center gap-2.5 text-xs md:text-sm text-muted-foreground font-mono"
+        >
+          <span
+            className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse shrink-0"
+            aria-hidden="true"
+          />
+          <span>
+            {messages.hero.location} <span className="mx-1.5 text-border">·</span>{" "}
+            {messages.hero.availability}
           </span>
-        ))}
-      </p>
-
-      <p className="text-sm sm:text-base text-gray-100 font-mono mb-2">
-        {messages.hero.tagline}
-      </p>
-
-      <p className="text-[10px] sm:text-xs md:text-sm text-cyan-400 font-mono mb-6 sm:mb-10 whitespace-nowrap">
-        {messages.hero.location} <span className="text-cyan-200">|</span>{" "}
-        {messages.hero.availability}
-      </p>
-
-      <div className="flex flex-col sm:flex-row items-center gap-4 font-mono text-sm">
-        <a
-          href="#contact"
-          className="w-full sm:w-64 px-6 py-3 bg-transparent border border-cyan-400 text-cyan-300 font-semibold hover:bg-cyan-400 hover:text-black transition-colors rounded-none text-center"
-        >
-          <LetterGlitch
-            key={nameDone ? "btn1-go" : "btn1-wait"}
-            text="$ ssh connect@Antony"
-            as="span"
-            trigger="mount"
-            delayStart={nameDone ? 2000 : 999999}
-            speed={25}
-            showCursor={false}
-            showGlow={false}
-            repeatInterval={7000}
-          />
-        </a>
-
-        <a
-          href="/cv.pdf"
-          download="antony_kurniawan_CV.pdf"
-          className="w-full sm:w-64 px-6 py-3 bg-transparent border border-purple-400 text-purple-300 font-semibold hover:bg-purple-400 hover:text-black transition-colors rounded-none text-center"
-        >
-          <LetterGlitch
-            key={nameDone ? "btn2-go" : "btn2-wait"}
-            text="$ wget download --cv"
-            as="span"
-            trigger="mount"
-            delayStart={nameDone ? 2000 : 999999}
-            speed={25}
-            showCursor={false}
-            showGlow={false}
-            repeatInterval={7000}
-          />
-        </a>
+        </motion.p>
       </div>
     </section>
   );

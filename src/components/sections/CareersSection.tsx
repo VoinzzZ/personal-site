@@ -1,105 +1,111 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
-import TypingHeading from "@/components/effects/TypingHeading";
-import FadeIn from "@/components/ui/FadeIn";
+import Reveal from "@/components/ui/Reveal";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
 export default function CareersSection() {
   const { messages } = useLanguage();
   const experiences = messages.careers.experiences;
-  const sectionRef = useRef<HTMLElement>(null);
-  const [inView, setInView] = useState(false);
-
-  // IntersectionObserver — trigger typing animation on scroll
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-        } else {
-          setInView(false);
-        }
-      },
-      { threshold: 0.15 },
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section
-      ref={sectionRef}
       id="careers"
-      className="flex flex-col items-center justify-center min-h-[60vh] sm:min-h-[75vh] py-20 sm:py-24 px-4 scroll-mt-20"
+      className="py-20 sm:py-28 scroll-mt-20 border-t border-border/60"
     >
-      <div className="w-full max-w-5xl mx-auto">
-        {/* Section number */}
-        <div className="text-xs text-cyan-400 font-mono mb-2 tracking-widest text-left">
-          // 02
-        </div>
+      <div className="w-full max-w-3xl mx-auto">
+        <Reveal>
+          <div className="text-xs text-muted-foreground font-mono mb-3 tracking-widest">
+            02
+          </div>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground font-sans tracking-tight leading-tight mb-12">
+            {messages.careers.heading}
+          </h2>
+        </Reveal>
 
-        {/* Headline */}
-        <div className="mb-6 text-left">
-          <TypingHeading text="LS -LA /CAREERS/EXPERIENCE" inView={inView} />
-        </div>
+        {experiences.length > 0 ? (
+          <ol className="space-y-0">
+            {experiences.map((exp, idx) => {
+              const isFirst = idx === 0;
+              const isLast = idx === experiences.length - 1;
 
-        {/* Career cards — staggered fade per card */}
-        <div className="space-y-4">
-          {experiences.length > 0 ? (
-            experiences.map((exp, idx) => (
-              <FadeIn key={idx} visible={inView} delay={600 + idx * 200}>
-                <div className="border border-white/10 rounded-lg bg-[#1a1a1a] px-4 py-5 sm:p-6 hover:border-purple-400/50 transition-colors">
-                  {/* Header */}
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-3">
-                    <div>
-                      <h3 className="text-sm sm:text-lg font-semibold text-white font-mono">
+              return (
+                <li key={idx} className="relative pl-8 sm:pl-10">
+                  {/* Timeline rail bounded strictly between first and last node */}
+                  {!isFirst && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-[5px] top-0 h-2.5 w-px bg-border"
+                    />
+                  )}
+                  {!isLast && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-[5px] top-2.5 bottom-0 w-px bg-border"
+                    />
+                  )}
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 top-2 h-[11px] w-[11px] rounded-full bg-brand ring-4 ring-background"
+                  />
+
+                  <Reveal
+                    delay={Math.min(idx, 4) * 0.06}
+                    className={
+                      isLast
+                        ? "pb-0"
+                        : "pb-10 mb-10 border-b border-border/60"
+                    }
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-3">
+                      <h3 className="text-lg sm:text-xl font-semibold text-foreground font-sans leading-snug">
                         {exp.role}
                       </h3>
-                      <p className="text-sm text-gray-400 font-mono mt-0.5">
-                        {exp.company} — {exp.location}
-                      </p>
+                      <span className="text-xs text-muted-foreground font-mono whitespace-nowrap sm:ml-4">
+                        {exp.period}
+                      </span>
                     </div>
-                    <span className="text-xs text-gray-500 font-mono whitespace-nowrap mt-1 sm:mt-0 sm:ml-4">
-                      {exp.period}
-                    </span>
-                  </div>
 
-                  {/* Highlights */}
-                  <ul className="space-y-1.5">
-                    {exp.highlights.map((h, i) => (
-                      <li
-                        key={i}
-                        className="text-sm text-gray-400 font-mono flex items-start gap-2"
-                      >
-                        <span className="text-purple-400 mt-0.5 shrink-0">›</span>
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </FadeIn>
-            ))
-          ) : (
-            <FadeIn visible={inView} delay={600}>
-              <div className="border border-dashed border-gray-700 rounded-lg p-12 text-center">
-                <p className="text-gray-500 font-mono text-base mb-4">
-                  <span className="text-yellow-500">$</span> {messages.careers.empty}
-                </p>
-                <div className="inline-flex items-center gap-2 px-4 py-2 border border-gray-700 rounded-lg">
-                  <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                  <span className="text-gray-400 font-mono text-sm">
-                    {messages.careers.open}
-                  </span>
-                </div>
-              </div>
-            </FadeIn>
-          )}
-        </div>
+                    <p className="text-sm text-muted-foreground font-sans mb-4">
+                      {exp.company} — {exp.location}
+                    </p>
+
+                    <ul className="space-y-2 max-w-[65ch]">
+                      {exp.highlights.map((h, i) => (
+                        <li
+                          key={i}
+                          className="text-sm sm:text-[15px] text-muted-foreground font-sans leading-relaxed flex items-start gap-2.5"
+                        >
+                          <span
+                            className="text-brand mt-0.5 shrink-0 font-mono"
+                            aria-hidden="true"
+                          >
+                            –
+                          </span>
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Reveal>
+                </li>
+              );
+            })}
+          </ol>
+        ) : (
+          <Reveal delay={0.06}>
+            <div className="border-l-2 border-brand pl-5 py-2">
+              <p className="text-muted-foreground font-sans text-base mb-2">
+                {messages.careers.empty}
+              </p>
+              <span className="inline-flex items-center gap-2 text-foreground font-mono text-xs">
+                <span
+                  className="w-1.5 h-1.5 bg-brand rounded-full animate-pulse"
+                  aria-hidden="true"
+                />
+                {messages.careers.open}
+              </span>
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
   );

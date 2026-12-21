@@ -1,6 +1,9 @@
 export const translations = {
   en: {
     language: "Language",
+    theme: {
+      darkMode: "Dark mode",
+    },
     nav: {
       hero: "Home",
       about: "About",
@@ -18,19 +21,26 @@ export const translations = {
       online: "ONLINE",
     },
     hero: {
+      eyebrow: "Portfolio",
       roles: ["Software Engineer", "Full Stack Developer", "Network Engineer"],
       tagline:
         "Engineering clean software architectures and high-availability network systems.",
       location: "Surabaya City, Indonesia",
       availability: "Available for Remote & Local WFO",
+      ctaPrimary: "Get in Touch",
+      ctaSecondary: "Download CV",
     },
     about: {
-      profileTitle: "[PROFILE SUMMARY]",
+      heading: "About Me",
+      profileTitle: "Profile Summary",
+      skillsTitle: "Core Stack",
+      otherToolsTitle: "Also worked with",
       summary:
         "A dedicated Network and Software Engineering student pursuing an Applied Bachelor’s in Telecommunications Engineering. Driven by a strong passion for telecom protocols, network infrastructure, and full-stack development. Continuously expanding technical expertise in backend systems, cross-platform environments, and low-level performance to build reliable, high-availability digital solutions.",
     },
     careers: {
-      empty: "No experiences found - currently building...",
+      heading: "Experience & Education",
+      empty: "No experiences yet — currently building.",
       open: "Open for opportunities",
       experiences: [
         {
@@ -72,33 +82,36 @@ export const translations = {
       ],
     },
     journals: {
+      heading: "Recent Journals",
+      allHeading: "Journals",
+      featured: "Featured",
       recent: (count: number) => `Showing ${count} recent entries`,
       viewAll: "View All Journals",
       total: (count: number) => `Total entries: ${count}`,
-      empty: "No entries yet - currently building...",
+      empty: "No entries yet — currently building.",
       sourceLanguage: "Journal articles are shown in their original language.",
+      backHome: "Back to home",
+      backList: "Back to journals",
+      readArticle: "Read article",
+      visitSite: "Visit site",
+      viewGithub: "GitHub",
+      privateRepo: "Private repository",
     },
     contact: {
+      heading: "Let's Connect",
       availability:
         "Open for roles in Software & Backend Engineering, Network & Telecom Systems, or Cloud Infrastructure. Available for Remote, Hybrid, and Local WFO opportunities.",
+      emailCta: "Send Email",
+      whatsappCta: "Chat on WhatsApp",
+      cvCta: "Download CV",
     },
     footer: "All rights reserved by",
-    boot: {
-      loadingKernel: "Loading kernel modules",
-      network: "Initializing network stack",
-      filesystems: "Mounting filesystems",
-      display: "Starting display manager",
-      ready: "Service ready. Listening on port 3000.",
-      fetchingIp: "Fetching visitor IP",
-      country: "Geolocating country",
-      secure: "Establishing secure channel",
-      welcome: "Welcome visitor to",
-      click: "Click to continue...",
-      enter: "Press ENTER to continue...",
-    },
   },
   id: {
     language: "Bahasa",
+    theme: {
+      darkMode: "Mode gelap",
+    },
     nav: {
       hero: "Beranda",
       about: "Tentang",
@@ -116,19 +129,26 @@ export const translations = {
       online: "ONLINE",
     },
     hero: {
+      eyebrow: "Portofolio",
       roles: ["Software Engineer", "Full Stack Developer", "Network Engineer"],
       tagline:
         "Membangun arsitektur perangkat lunak yang bersih dan sistem jaringan berkeandalan tinggi.",
       location: "Kota Surabaya, Indonesia",
       availability: "Tersedia untuk Remote & WFO Lokal",
+      ctaPrimary: "Hubungi Saya",
+      ctaSecondary: "Unduh CV",
     },
     about: {
-      profileTitle: "[RINGKASAN PROFIL]",
+      heading: "Tentang Saya",
+      profileTitle: "Ringkasan Profil",
+      skillsTitle: "Stack Utama",
+      otherToolsTitle: "Teknologi lain",
       summary:
         "Saya adalah seorang Software & Network Engineering Enthusiast yang berfokus pada integrasi infrastruktur jaringan dan pengembangan perangkat lunak. Memiliki ketertarikan mendalam terhadap protokol telekomunikasi, sistem backend, dan arsitektur full-stack. Saya aktif mengeksplorasi optimasi sistem serta lingkungan cross-platform untuk terus belajar merancang solusi digital yang andal dan efisien.",
     },
     careers: {
-      empty: "Belum ada pengalaman - sedang dikembangkan...",
+      heading: "Pengalaman & Pendidikan",
+      empty: "Belum ada pengalaman — sedang dikembangkan.",
       open: "Terbuka untuk peluang",
       experiences: [
         {
@@ -170,30 +190,30 @@ export const translations = {
       ],
     },
     journals: {
+      heading: "Jurnal Terbaru",
+      allHeading: "Jurnal",
+      featured: "Pilihan",
       recent: (count: number) => `Menampilkan ${count} entri terbaru`,
       viewAll: "Lihat Semua Jurnal",
       total: (count: number) => `Total entri: ${count}`,
-      empty: "Belum ada entri - sedang dikembangkan...",
+      empty: "Belum ada entri — sedang dikembangkan.",
       sourceLanguage: "Artikel jurnal ditampilkan dalam bahasa aslinya.",
+      backHome: "Kembali ke beranda",
+      backList: "Kembali ke jurnal",
+      readArticle: "Baca artikel",
+      visitSite: "Kunjungi situs",
+      viewGithub: "GitHub",
+      privateRepo: "Repositori privat",
     },
     contact: {
+      heading: "Mari Terhubung",
       availability:
         "Terbuka untuk posisi di bidang Software & Backend Engineering, Sistem Jaringan & Telekomunikasi, atau Infrastruktur Cloud. Tersedia untuk peluang Remote, Hybrid, dan WFO lokal.",
+      emailCta: "Kirim Email",
+      whatsappCta: "Chat WhatsApp",
+      cvCta: "Unduh CV",
     },
     footer: "Seluruh hak cipta dilindungi oleh",
-    boot: {
-      loadingKernel: "Memuat modul kernel",
-      network: "Menginisialisasi jaringan",
-      filesystems: "Memasang sistem berkas",
-      display: "Memulai display manager",
-      ready: "Layanan siap. Mendengarkan pada port 3000.",
-      fetchingIp: "Mengambil IP pengunjung",
-      country: "Mendeteksi lokasi negara",
-      secure: "Membuat kanal aman",
-      welcome: "Selamat datang di",
-      click: "Klik untuk melanjutkan...",
-      enter: "Tekan ENTER untuk melanjutkan...",
-    },
   },
 } as const;
 

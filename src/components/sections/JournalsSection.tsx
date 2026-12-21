@@ -1,10 +1,8 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import TypingHeading from "@/components/effects/TypingHeading";
-import FadeIn from "@/components/ui/FadeIn";
+import Reveal from "@/components/ui/Reveal";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
 interface BlogMeta {
@@ -24,119 +22,148 @@ interface Post {
 }
 
 export default function JournalsSection({ posts }: { posts: Post[] }) {
-  const { messages } = useLanguage();
-  const sectionRef = useRef<HTMLElement>(null);
-  const [inView, setInView] = useState(false);
+  const { language, messages } = useLanguage();
 
-  // IntersectionObserver — trigger typing animation on scroll
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
+  const featured =
+    posts.find((post) => Boolean(post.metadata.image)) ?? posts[0];
+  const companions = featured
+    ? posts.filter((post) => post.slug !== featured.slug)
+    : [];
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-        } else {
-          setInView(false);
-        }
+  const formatDate = (dateStr: string) =>
+    new Date(dateStr).toLocaleDateString(
+      language === "id" ? "id-ID" : "en-US",
+      {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
       },
-      { threshold: 0.15 },
     );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const tagLabels: Record<string, string> = {
-    "Node.js": "Node.js",
-    Go: "Go",
-    Fullstack: "Fullstack",
-  };
-
-  const tagColors: Record<string, string> = {
-    "Node.js": "text-cyan-400 border-cyan-500/30",
-    Go: "text-blue-400 border-blue-500/30",
-    Fullstack: "text-green-400 border-green-500/30",
-  };
 
   return (
     <section
-      ref={sectionRef}
       id="journals"
-      className="flex flex-col items-center justify-center min-h-[60vh] sm:min-h-[75vh] py-20 sm:py-24 px-4 scroll-mt-20"
+      className="py-20 sm:py-28 scroll-mt-20 border-t border-border/60"
     >
       <div className="w-full max-w-5xl mx-auto">
-        <div className="text-xs text-cyan-400 font-mono mb-2 tracking-widest text-left">
-          {"// 03"}
-        </div>
+        <Reveal>
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+            <div>
+              <div className="text-xs text-muted-foreground font-mono mb-3 tracking-widest">
+                03
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground font-sans tracking-tight leading-tight">
+                {messages.journals.heading}
+              </h2>
+            </div>
 
-        <div className="mb-6 text-left">
-          <TypingHeading text="HEAD -N 3 /JOURNALS" inView={inView} />
-        </div>
-
-        <FadeIn visible={inView} delay={600}>
-          <div className="mb-6 flex items-center justify-between">
-            <p className="text-gray-500 font-mono text-sm">
-              {messages.journals.recent(posts.length)}
-            </p>
             <Link
-              href="/journals?viaCd=true"
-              className="group font-mono text-sm text-cyan-400 hover:text-cyan-300 transition-colors flex items-center gap-2 border border-cyan-400/30 hover:border-cyan-400 px-4 py-2 rounded hover:bg-cyan-400/5"
+              href="/journals"
+              className="group inline-flex items-center gap-1.5 font-sans text-sm font-medium text-foreground underline underline-offset-4 decoration-border hover:text-brand-strong hover:decoration-brand-strong transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm self-start sm:self-auto"
             >
               <span>{messages.journals.viewAll}</span>
-              <span className="group-hover:translate-x-1 transition-transform">→</span>
+              <span
+                className="group-hover:translate-x-1 transition-transform duration-150"
+                aria-hidden="true"
+              >
+                →
+              </span>
             </Link>
           </div>
+        </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {posts.length > 0 ? (
-              posts.map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/journals/${post.slug}`}
-                  className="group block border border-white/10 rounded-lg bg-[#1a1a1a] overflow-hidden hover:border-cyan-400/50 transition-colors"
-                >
-                  {post.metadata.image && (
-                    <div className="relative w-full aspect-video overflow-hidden border-b border-white/10">
-                      <Image
-                        src={post.metadata.image}
-                        alt={post.metadata.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                  )}
-
-                  <div className="p-5">
-                    <span
-                      className={`inline-block text-xs font-mono px-2 py-0.5 rounded border mb-3 ${
-                        tagColors[post.metadata.tag] || "text-gray-400 border-gray-600"
-                      }`}
-                    >
-                      {tagLabels[post.metadata.tag] || "Blog"}
-                    </span>
-
-                    <h3 className="text-sm sm:text-base font-semibold text-white font-mono mb-2 line-clamp-2 group-hover:text-cyan-400 transition-colors">
-                      {post.metadata.title}
-                    </h3>
-
-                    <p className="text-sm text-gray-400 font-mono leading-relaxed line-clamp-3">
-                      {post.metadata.summary}
-                    </p>
+        {featured ? (
+          <div className="space-y-12">
+            {/* Featured editorial entry — landscape 16:9 image, no card box */}
+            <Reveal delay={0.06}>
+              <Link
+                href={`/journals/${featured.slug}`}
+                className="group grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-6 lg:gap-10 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded-lg"
+              >
+                {featured.metadata.image && (
+                  <div className="relative w-full aspect-video overflow-hidden rounded-lg bg-secondary">
+                    <Image
+                      src={featured.metadata.image}
+                      alt={featured.metadata.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 600px"
+                      className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
                   </div>
-                </Link>
-              ))
-            ) : (
-              <div className="col-span-full border border-dashed border-gray-700 rounded-lg p-12 text-center">
-                <p className="text-gray-500 font-mono text-base">
-                  <span className="text-yellow-500">$</span> {messages.journals.empty}
-                </p>
-              </div>
+                )}
+
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-muted-foreground mb-3">
+                    <span className="text-brand-strong font-medium">
+                      {messages.journals.featured}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{featured.metadata.tag || "Blog"}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{formatDate(featured.metadata.publishedAt)}</span>
+                  </div>
+
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground font-sans tracking-tight leading-snug mb-3 group-hover:text-brand-strong group-hover:underline underline-offset-4 decoration-brand-strong/60 transition-colors duration-150">
+                    {featured.metadata.title}
+                  </h3>
+
+                  <p className="text-sm sm:text-base text-muted-foreground font-sans leading-relaxed line-clamp-3 mb-5 max-w-[52ch]">
+                    {featured.metadata.summary}
+                  </p>
+
+                  <span className="inline-flex items-center gap-1.5 text-sm font-medium font-sans text-foreground group-hover:text-brand-strong transition-colors duration-150">
+                    <span>{messages.journals.readArticle}</span>
+                    <span
+                      className="group-hover:translate-x-1 transition-transform duration-150"
+                      aria-hidden="true"
+                    >
+                      →
+                    </span>
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
+
+            {/* Companion entries — clean hairline list rows */}
+            {companions.length > 0 && (
+              <ul className="border-t border-border/70 divide-y divide-border/70">
+                {companions.map((post, idx) => (
+                  <li key={post.slug}>
+                    <Reveal delay={Math.min(idx + 1, 4) * 0.06}>
+                      <Link
+                        href={`/journals/${post.slug}`}
+                        className="group flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
+                      >
+                        <div className="min-w-0 sm:pr-6">
+                          <h3 className="text-base sm:text-lg font-semibold text-foreground font-sans group-hover:text-brand-strong group-hover:underline underline-offset-4 decoration-brand-strong/60 transition-colors duration-150">
+                            {post.metadata.title}
+                          </h3>
+                        </div>
+
+                        <div className="flex items-center gap-4 shrink-0 text-xs font-mono text-muted-foreground">
+                          <span>{post.metadata.tag || "Blog"}</span>
+                          <span>{formatDate(post.metadata.publishedAt)}</span>
+                          <span
+                            className="text-foreground group-hover:text-brand-strong group-hover:translate-x-1 transition-all duration-150"
+                            aria-hidden="true"
+                          >
+                            →
+                          </span>
+                        </div>
+                      </Link>
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
-        </FadeIn>
+        ) : (
+          <div className="border-l-2 border-brand pl-5 py-2">
+            <p className="text-muted-foreground font-sans text-base">
+              {messages.journals.empty}
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

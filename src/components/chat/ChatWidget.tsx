@@ -21,7 +21,7 @@ function formatInlineMarkdown(content: string) {
       return (
         <code
           key={index}
-          className="rounded bg-black/30 px-1 py-0.5 font-mono text-[0.85em]"
+          className="rounded bg-background/60 border border-border px-1 py-0.5 font-mono text-[0.85em] text-foreground"
         >
           {part.slice(1, -1)}
         </code>
@@ -45,7 +45,7 @@ function MarkdownMessage({ content }: { content: string }) {
 
         if (heading) {
           return (
-            <p key={index} className="font-semibold text-white">
+            <p key={index} className="font-semibold text-foreground">
               {formatInlineMarkdown(heading[2])}
             </p>
           );
@@ -54,7 +54,7 @@ function MarkdownMessage({ content }: { content: string }) {
         if (bullet) {
           return (
             <div key={index} className="flex gap-2">
-              <span className="text-cyan-400">›</span>
+              <span className="text-foreground">›</span>
               <span>{formatInlineMarkdown(bullet[1])}</span>
             </div>
           );
@@ -327,28 +327,28 @@ export default function ChatWidget() {
               : {}),
             ...(size ? { width: size.width, height: size.height } : {}),
           }}
-          className="relative mb-3 w-[92vw] sm:w-96 h-[500px] max-w-[calc(100vw-1.5rem)] max-h-[calc(100vh-1.5rem)] min-w-[280px] min-h-[320px] flex flex-col rounded-xl border border-white/10 bg-[#181818]/95 backdrop-blur-md shadow-2xl overflow-hidden font-sans text-white"
+          className="relative mb-3 w-[92vw] sm:w-96 h-[500px] max-w-[calc(100vw-1.5rem)] max-h-[calc(100vh-1.5rem)] min-w-[280px] min-h-[320px] flex flex-col rounded-xl border border-border bg-card/95 backdrop-blur-md shadow-2xl overflow-hidden font-sans text-foreground"
         >
           <div
             onPointerDown={startDrag}
-            className="flex items-center justify-between px-4 py-3 bg-[#202020] border-b border-white/10 cursor-move select-none touch-none"
+            className="flex items-center justify-between px-4 py-3 bg-secondary border-b border-border cursor-move select-none touch-none"
           >
             <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-foreground text-background">
                 <Bot className="h-4 w-4" />
               </div>
               <div>
-                <h3 className="text-sm font-semibold font-mono leading-tight">
+                <h3 className="text-sm font-semibold font-mono leading-tight text-foreground">
                   {text.title}
                 </h3>
-                <p className="text-[11px] text-gray-400">{text.subtitle}</p>
+                <p className="text-[11px] text-muted-foreground">{text.subtitle}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label={text.close}
-              className="rounded p-1 text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+              className="rounded p-1 text-muted-foreground hover:text-foreground hover:bg-background transition-colors"
             >
               <X className="h-4 w-4" />
             </button>
@@ -363,8 +363,8 @@ export default function ChatWidget() {
                 <div
                   className={`max-w-[85%] rounded-lg px-3 py-2 text-sm leading-relaxed ${
                     message.role === "user"
-                      ? "bg-cyan-500 text-black font-medium"
-                      : "bg-[#252525] text-gray-200 border border-white/5"
+                      ? "bg-foreground text-background font-medium"
+                      : "bg-secondary text-foreground border border-border"
                   }`}
                 >
                   {message.role === "assistant" ? (
@@ -378,7 +378,7 @@ export default function ChatWidget() {
 
             {messages.length === 1 && (
               <div className="pt-2 space-y-1.5">
-                <p className="text-xs text-gray-400 font-mono">
+                <p className="text-xs text-muted-foreground font-mono">
                   Suggested questions:
                 </p>
                 {text.sampleQuestions.map((question, index) => (
@@ -386,7 +386,7 @@ export default function ChatWidget() {
                     key={index}
                     type="button"
                     onClick={() => void sendMessage(question)}
-                    className="block w-full text-left text-xs text-cyan-300 hover:text-cyan-200 bg-[#222222] hover:bg-[#282828] border border-white/5 rounded-md px-2.5 py-1.5 transition-colors"
+                    className="block w-full text-left text-xs text-foreground hover:bg-secondary bg-card border border-input rounded-md px-2.5 py-1.5 transition-colors cursor-pointer"
                   >
                     › {question}
                   </button>
@@ -396,7 +396,7 @@ export default function ChatWidget() {
 
             {isLoading && (
               <div className="flex justify-start">
-                <div className="rounded-lg px-3 py-2 bg-[#252525] border border-white/5 text-xs text-gray-400 font-mono animate-pulse">
+                <div className="rounded-lg px-3 py-2 bg-secondary border border-border text-xs text-muted-foreground font-mono animate-pulse">
                   Typing...
                 </div>
               </div>
@@ -407,7 +407,7 @@ export default function ChatWidget() {
 
           <form
             onSubmit={handleSubmit}
-            className="flex items-center gap-2 p-3 bg-[#202020] border-t border-white/10"
+            className="flex items-center gap-2 p-3 bg-secondary border-t border-border"
           >
             <input
               ref={inputRef}
@@ -416,13 +416,13 @@ export default function ChatWidget() {
               onChange={(event) => setInput(event.target.value)}
               placeholder={text.placeholder}
               maxLength={1000}
-              className="flex-1 bg-[#141414] border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400"
+              className="flex-1 bg-background border border-input rounded-lg px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground focus:border-foreground"
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
               aria-label={text.send}
-              className="flex items-center justify-center h-9 w-9 rounded-lg bg-cyan-500 hover:bg-cyan-400 disabled:opacity-40 disabled:hover:bg-cyan-500 text-black transition-colors"
+              className="flex items-center justify-center h-9 w-9 rounded-lg bg-foreground hover:opacity-90 disabled:opacity-40 text-background transition-opacity cursor-pointer"
             >
               <Send className="h-4 w-4" />
             </button>
@@ -432,7 +432,7 @@ export default function ChatWidget() {
             type="button"
             onPointerDown={startResize}
             aria-label="Resize chat window"
-            className="absolute bottom-0 right-0 h-6 w-6 cursor-nwse-resize touch-none bg-linear-to-tl from-cyan-400/80 from-0% from-25% via-transparent via-25% via-50% to-cyan-400/80 to-50% to-75%"
+            className="absolute bottom-0 right-0 h-6 w-6 cursor-nwse-resize touch-none bg-linear-to-tl from-foreground/50 from-0% from-25% via-transparent via-25% via-50% to-foreground/50 to-50% to-75%"
           />
         </div>
       )}
@@ -441,7 +441,7 @@ export default function ChatWidget() {
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={text.bubbleLabel}
-        className="flex items-center justify-center h-12 w-12 rounded-full bg-cyan-500 hover:bg-cyan-400 text-black shadow-lg shadow-cyan-500/20 hover:scale-105 active:scale-95 transition-all"
+        className="flex items-center justify-center h-12 w-12 rounded-full bg-foreground hover:opacity-90 text-background shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         {isOpen ? (
           <X className="h-5 w-5" />

@@ -11,11 +11,11 @@ const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 const channels = [
-  { label: "WhatsApp", handle: site.phone, href: site.whatsapp, icon: FaWhatsapp },
-  { label: "LinkedIn", handle: "in/antony-kurniawan", href: site.linkedin, icon: FaLinkedinIn },
-  { label: "GitHub", handle: "@VoinzzZ", href: site.github, icon: FaGithub },
-  { label: "Instagram", handle: "@voinz_", href: site.instagram, icon: FaInstagram },
-  { label: "Discord", handle: "voinz", href: site.discord, icon: FaDiscord },
+  { label: "WhatsApp", href: site.whatsapp, icon: FaWhatsapp },
+  { label: "LinkedIn", href: site.linkedin, icon: FaLinkedinIn },
+  { label: "GitHub", href: site.github, icon: FaGithub },
+  { label: "Instagram", href: site.instagram, icon: FaInstagram },
+  { label: "Discord", href: site.discord, icon: FaDiscord },
 ];
 
 export default function ContactSection() {
@@ -92,7 +92,7 @@ export default function ContactSection() {
 
             {/* Other channels */}
             <ul className="rounded-2xl border border-border/70 bg-card/50 divide-y divide-border/70 overflow-hidden">
-              {channels.map(({ label, handle, href, icon: Icon }) => (
+              {channels.map(({ label, href, icon: Icon }) => (
                 <li key={label}>
                   <a
                     href={href}
@@ -102,8 +102,7 @@ export default function ContactSection() {
                   >
                     <Icon className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-brand-strong transition-colors duration-150" />
                     <span className="font-sans text-sm font-semibold text-foreground">{label}</span>
-                    <span className="ml-auto font-mono text-xs text-muted-foreground truncate">{handle}</span>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-strong transition-all duration-150" />
+                    <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-muted-foreground opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-strong transition-all duration-150" />
                   </a>
                 </li>
               ))}

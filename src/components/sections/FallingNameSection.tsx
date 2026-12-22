@@ -249,24 +249,27 @@ export default function FallingNameSection() {
             p.vy = 0;
           }
         } else {
-          // Gravity pull down to the floor pile
-          const gravity = 0.55;
+          // Chaotic scattered gravity with air resistance and fluttering turbulence
+          const gravity = 0.52;
           p.vy += gravity;
-          p.vx *= 0.96;
+          p.vx *= 0.975;
           p.x += p.vx;
           p.y += p.vy;
 
           p.rot += p.vRot;
-          p.vRot *= 0.95;
+          p.vRot *= 0.97;
 
-          // Floor collision & bounce with solid settling threshold
+          // Gentle lateral flutter as letters tumble through the air
+          p.vx += Math.sin(p.y * 0.08 + p.rot) * 0.15;
+
+          // Floor collision & bounce with organic scatter distribution
           if (p.y >= p.restY) {
             p.y = p.restY;
 
-            if (Math.abs(p.vy) > 1.25) {
-              p.vy = -p.vy * 0.32; // bounce restitution
-              p.vx += (Math.random() - 0.5) * 0.6;
-              p.vRot = (p.restRot - p.rot) * 0.25;
+            if (Math.abs(p.vy) > 1.1) {
+              p.vy = -p.vy * 0.38; // bounce restitution
+              p.vx += (Math.random() - 0.5) * 1.8; // scatter across floor on impact
+              p.vRot = (Math.random() - 0.5) * 0.4;
               moving = true;
             } else {
               // Settled completely stationary on the floor (stops rAF loop & zero CPU)
@@ -279,9 +282,14 @@ export default function FallingNameSection() {
             moving = true;
           }
 
-          // Clamp horizontal bounds so no letters drift off-screen
-          if (p.x < 14) p.x = 14;
-          else if (p.x > width - 14) p.x = width - 14;
+          // Bounce off left/right canvas boundaries so letters stay inside the stage
+          if (p.x < 16) {
+            p.x = 16;
+            p.vx = Math.abs(p.vx) * 0.6;
+          } else if (p.x > width - 16) {
+            p.x = width - 16;
+            p.vx = -Math.abs(p.vx) * 0.6;
+          }
         }
 
         // 3. Render sprite with transformation
@@ -376,14 +384,23 @@ export default function FallingNameSection() {
       }
     };
 
+    const triggerScatterDrop = () => {
+      isAssembled = false;
+      setIsHovered(false);
+      for (const p of particles) {
+        // Chaotic explosion impulse: burst in random directions, pop up slightly and tumble wildly
+        const angle = Math.PI * 0.5 + (Math.random() - 0.5) * 2.2; // mostly downward with wide horizontal spread
+        const speed = 4 + Math.random() * 14;
+        p.vx = Math.cos(angle) * speed;
+        p.vy = Math.sin(angle) * speed - Math.random() * 3.5;
+        p.vRot = (Math.random() - 0.5) * 0.75;
+      }
+      startLoop();
+    };
+
     const handlePointerLeave = (e: PointerEvent) => {
       if (e.pointerType === "mouse") {
-        isAssembled = false;
-        setIsHovered(false);
-        for (const p of particles) {
-          p.vRot = (Math.random() - 0.5) * 0.3;
-        }
-        startLoop();
+        triggerScatterDrop();
       }
     };
 
@@ -400,12 +417,16 @@ export default function FallingNameSection() {
         // If user was scrolling/swiping (moved > 12px), do not toggle assemble
         if (dx > 12 || dy > 12) return;
 
-        isAssembled = !isAssembled;
-        setIsHovered(isAssembled);
-        for (const p of particles) {
-          p.vRot = (Math.random() - 0.5) * 0.35;
+        if (isAssembled) {
+          triggerScatterDrop();
+        } else {
+          isAssembled = true;
+          setIsHovered(true);
+          for (const p of particles) {
+            p.vRot = (Math.random() - 0.5) * 0.4;
+          }
+          startLoop();
         }
-        startLoop();
       }
     };
 

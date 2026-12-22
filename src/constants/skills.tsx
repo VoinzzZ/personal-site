@@ -14,7 +14,6 @@ import {
   SiSupabase,
   SiTailwindcss,
   SiMongodb,
-  SiAntdesign,
   SiJavascript,
   SiCplusplus,
   SiLinux,
@@ -25,10 +24,12 @@ import {
   SiMysql,
 } from "react-icons/si";
 import { DiMsqlServer } from "react-icons/di";
-import { FaAws, FaWindows } from "react-icons/fa";
+import { FaAws } from "react-icons/fa";
+import ClaudeCodeIcon from "@/components/icons/ClaudeCodeIcon";
+import AntigravityIcon from "@/components/icons/AntigravityIcon";
+import CodexIcon from "@/components/icons/CodexIcon";
+import HermesAgentIcon from "@/components/icons/HermesAgentIcon";
 import { SiPostman } from "react-icons/si";
-import { TbBrandPowershell } from "react-icons/tb";
-import { VscTerminalCmd } from "react-icons/vsc";
 import { IoLogoVercel } from "react-icons/io5";
 
 export interface Skill {
@@ -55,7 +56,7 @@ export const skills: Skill[] = [
   { name: "Node.js", icon: <SiNodedotjs />, iconColor: "#339933" },
   { name: "Tailwind CSS", icon: <SiTailwindcss />, iconColor: "#06B6D4" },
   { name: "Prisma", icon: <SiPrisma />, iconColor: "#000000" },
-  { name: "Ant Design", icon: <SiAntdesign />, iconColor: "#1677FF" },
+  
 
   // Databases
   { name: "PostgreSQL", icon: <SiPostgresql />, iconColor: "#4169E1" },
@@ -74,8 +75,14 @@ export const skills: Skill[] = [
 
   // OS & Terminal
   { name: "Linux", icon: <SiLinux />, iconColor: "#000000" },
-  { name: "Windows", icon: <FaWindows />, iconColor: "#00ADEF" },
-  { name: "PowerShell", icon: <TbBrandPowershell />, iconColor: "#5391FE" },
+  
+  
   { name: "Bash", icon: <SiGnubash />, iconColor: "#4EAA25" },
-  { name: "CMD", icon: <VscTerminalCmd />, iconColor: "#4D4D4D" },
+  
+
+  // AI & Autonomous Tools
+  { name: "Claude Code", icon: <ClaudeCodeIcon />, iconColor: "#D97757" },
+  { name: "Antigravity", icon: <AntigravityIcon />, iconColor: "#3B82F6" },
+  { name: "Codex", icon: <CodexIcon />, iconColor: "#3B82F6" },
+  { name: "Hermes Agent", icon: <HermesAgentIcon />, iconColor: "#18181B" },
 ];

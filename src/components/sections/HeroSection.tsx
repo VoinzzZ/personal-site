@@ -29,7 +29,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative lg:sticky lg:top-14 z-0 -mx-4 sm:-mx-6 lg:-mx-8 -mt-6 px-4 sm:px-6 lg:px-8 pt-12 pb-24 sm:pt-16 sm:pb-28 lg:py-0 min-h-[calc(100svh-3rem)] md:min-h-[calc(100svh-3.5rem)] flex items-center justify-center lg:justify-start"
+      className="sticky top-12 md:top-14 z-0 -mx-4 sm:-mx-6 lg:-mx-8 -mt-6 px-4 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-0 min-h-[calc(100svh-3rem)] md:min-h-[calc(100svh-3.5rem)] flex items-center justify-center lg:justify-start"
     >
       {/* Full-bleed rich #FD5903 Orange background with subtle cinematic vignette */}
       <div
@@ -104,14 +104,44 @@ export default function HeroSection() {
 
             </div>
 
-            {/* Left Column Bottom: Social Links Hub (Baselines synced with Right Column buttons) */}
+            {/* Action Buttons on Mobile / Tablet (Shown above social icons on mobile for immediate CTA) */}
             <motion.div
-              {...itemMotion(0.24)}
+              {...itemMotion(0.22)}
+              className="flex lg:hidden items-center gap-3 w-full mb-5"
+            >
+              {/* Download CV */}
+              <a
+                href="/cv.pdf"
+                download="antony_kurniawan_CV.pdf"
+                className="inline-flex items-center justify-center gap-2 flex-1 px-4 py-3 rounded-xl border border-black/25 bg-black/10 text-xs font-sans font-semibold text-[#09090B] hover:bg-black/20 active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
+              >
+                <FileText className="h-4 w-4 opacity-80" />
+                <span>{messages.hero.ctaSecondary}</span>
+                <span className="opacity-70 text-xs" aria-hidden="true">↓</span>
+              </a>
+
+              {/* Start a Project (Crisp White on Mobile too!) */}
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById("contact")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+                }}
+                className="inline-flex items-center justify-center gap-2 flex-1 px-4 py-3 rounded-xl bg-white text-[#09090B] font-sans text-xs font-bold shadow-md shadow-black/10 hover:bg-white/90 active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
+              >
+                <span>{messages.hero.ctaProject}</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </motion.div>
+
+            {/* Social Links Hub (Clean, tightly spaced single-line row on mobile, full labeled row on desktop) */}
+            <motion.div
+              {...itemMotion(0.26)}
               role="group"
               aria-label={messages.hero.connect}
-              className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-1 sm:pt-0"
+              className="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full py-1"
             >
-              <span className="text-[11px] font-mono uppercase tracking-widest text-[#09090B]/85 font-semibold mr-1 hidden sm:inline-block select-none">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[#09090B]/85 font-semibold mr-1 hidden lg:inline-block select-none shrink-0">
                 {messages.hero.connect}:
               </span>
 
@@ -121,7 +151,7 @@ export default function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub Profile"
-                className="inline-flex items-center gap-2 min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 justify-center px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer"
+                className="inline-flex items-center gap-2 h-10 w-10 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
               >
                 <FaGithub className="h-4 w-4" />
                 <span className="hidden sm:inline">GitHub</span>
@@ -133,7 +163,7 @@ export default function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn Profile"
-                className="inline-flex items-center gap-2 min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 justify-center px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer"
+                className="inline-flex items-center gap-2 h-10 w-10 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
               >
                 <FaLinkedinIn className="h-4 w-4" />
                 <span className="hidden sm:inline">LinkedIn</span>
@@ -145,7 +175,7 @@ export default function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram Profile"
-                className="inline-flex items-center gap-2 min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 justify-center px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer"
+                className="inline-flex items-center gap-2 h-10 w-10 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
               >
                 <FaInstagram className="h-4 w-4" />
                 <span className="hidden sm:inline">Instagram</span>
@@ -157,7 +187,7 @@ export default function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Discord Profile"
-                className="inline-flex items-center gap-2 min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 justify-center px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer"
+                className="inline-flex items-center gap-2 h-10 w-10 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
               >
                 <FaDiscord className="h-4 w-4" />
                 <span className="hidden sm:inline">Discord</span>
@@ -169,7 +199,7 @@ export default function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp Chat"
-                className="inline-flex items-center gap-2 min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 justify-center px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer"
+                className="inline-flex items-center gap-2 h-10 w-10 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
               >
                 <FaWhatsapp className="h-4 w-4" />
                 <span className="hidden sm:inline">WhatsApp</span>
@@ -179,38 +209,10 @@ export default function HeroSection() {
               <a
                 href={`mailto:${site.email}`}
                 aria-label="Email Antony"
-                className="inline-flex items-center gap-2 min-h-10 min-w-10 sm:min-h-0 sm:min-w-0 justify-center px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer"
+                className="inline-flex items-center gap-2 h-10 w-10 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
               >
                 <Mail className="h-4 w-4" />
                 <span className="hidden sm:inline">Email</span>
-              </a>
-            </motion.div>
-
-            {/* Mobile-Only Action Buttons (Under Left Column when on mobile/tablet) */}
-            <motion.div
-              {...itemMotion(0.28)}
-              className="flex lg:hidden flex-wrap items-center gap-2.5 pt-4 mt-2 border-t border-black/10"
-            >
-              <a
-                href="/cv.pdf"
-                download="antony_kurniawan_CV.pdf"
-                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-lg border border-black/20 bg-black/10 text-xs font-sans font-medium text-[#09090B] hover:bg-black/20 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black shrink-0"
-              >
-                <FileText className="h-3.5 w-3.5 opacity-80" />
-                <span>{messages.hero.ctaSecondary}</span>
-                <span className="opacity-70 text-xs" aria-hidden="true">↓</span>
-              </a>
-
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById("contact")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
-                }}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#09090B] text-[#FAFAFA] font-sans text-xs font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black shrink-0"
-              >
-                <span>{messages.hero.ctaProject}</span>
-                <ArrowUpRight className="h-4 w-4" />
               </a>
             </motion.div>
           </div>

@@ -66,12 +66,12 @@ export default function HeroSection() {
       <div className="relative w-full max-w-7xl mx-auto py-2 sm:py-4 lg:py-0">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-stretch">
           {/* Left Column (Desktop) / Full Poster (Mobile) */}
-          <div className="lg:col-span-7 flex flex-col justify-between text-left z-10 w-full">
+          <div className="lg:col-span-7 flex flex-col justify-between text-center lg:text-left z-10 w-full">
             <div>
               {/* Status & Availability Eyebrow */}
               <motion.div
                 {...itemMotion(0)}
-                className="inline-flex flex-wrap items-center gap-1.5 sm:gap-3 font-mono text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] text-[#09090B] mb-2.5 sm:mb-4 select-none"
+                className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-1.5 sm:gap-3 font-mono text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] text-[#09090B] mb-2.5 sm:mb-4 select-none"
               >
                 <span className="inline-flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#09090B] animate-pulse" aria-hidden="true" />
@@ -86,26 +86,14 @@ export default function HeroSection() {
                 <h1 className="font-display font-extrabold uppercase tracking-tight sm:tracking-tighter leading-[0.88] sm:leading-[0.86] text-[3.4rem] xs:text-[3.8rem] sm:text-7xl md:text-8xl lg:text-9xl xl:text-[9.5rem] text-[#09090B]">
                   <span className="block">
                     <span
-                      className="inline-block text-[#09090B]"
-                      style={{
-                        WebkitMaskImage:
-                          "linear-gradient(to right, black 0%, black 82%, rgba(0, 0, 0, 0.4) 89%, transparent 95%)",
-                        maskImage:
-                          "linear-gradient(to right, black 0%, black 82%, rgba(0, 0, 0, 0.4) 89%, transparent 95%)",
-                      }}
+                      className="inline-block text-[#09090B] lg:[-webkit-mask-image:linear-gradient(to_right,black_0%,black_82%,rgba(0,0,0,0.4)_89%,transparent_95%)] lg:[mask-image:linear-gradient(to_right,black_0%,black_82%,rgba(0,0,0,0.4)_89%,transparent_95%)]"
                     >
                       ANTONY
                     </span>
                   </span>
                   <span className="block">
                     <span
-                      className="inline-block text-[#09090B]"
-                      style={{
-                        WebkitMaskImage:
-                          "linear-gradient(to right, black 0%, black 58%, rgba(0, 0, 0, 0.4) 68%, transparent 75%)",
-                        maskImage:
-                          "linear-gradient(to right, black 0%, black 58%, rgba(0, 0, 0, 0.4) 68%, transparent 75%)",
-                      }}
+                      className="inline-block text-[#09090B] lg:[-webkit-mask-image:linear-gradient(to_right,black_0%,black_58%,rgba(0,0,0,0.4)_68%,transparent_75%)] lg:[mask-image:linear-gradient(to_right,black_0%,black_58%,rgba(0,0,0,0.4)_68%,transparent_75%)]"
                     >
                       KURNIAWAN
                     </span>
@@ -116,7 +104,7 @@ export default function HeroSection() {
               {/* Specialty Roles Pills (Creative Mobile/Tablet Density) */}
               <motion.div
                 {...itemMotion(0.12)}
-                className="flex lg:hidden flex-wrap items-center gap-1.5 sm:gap-2 mb-3.5 select-none"
+                className="flex lg:hidden flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-3.5 select-none"
               >
                 {messages.hero.roles.map((role) => (
                   <span
@@ -131,7 +119,7 @@ export default function HeroSection() {
               {/* Subheadline Tagline */}
               <motion.p
                 {...itemMotion(0.16)}
-                className="text-xs xs:text-sm sm:text-base md:text-xl text-[#09090B]/90 font-normal font-sans leading-relaxed tracking-normal indent-0 sm:indent-12 md:indent-16 max-w-[46ch] mb-4 sm:mb-6"
+                className="text-xs xs:text-sm sm:text-base md:text-xl text-[#09090B]/90 font-normal font-sans leading-relaxed tracking-normal indent-0 lg:indent-16 max-w-[46ch] mx-auto lg:mx-0 mb-4 sm:mb-6"
               >
                 {messages.hero.tagline}
               </motion.p>
@@ -144,7 +132,7 @@ export default function HeroSection() {
                 {focusPillars.map((pillar) => (
                   <div
                     key={pillar.title}
-                    className="flex items-center gap-2 px-3 py-2 rounded-xl border border-black/15 bg-black/[0.06] text-[#09090B]"
+                    className="flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-black/15 bg-black/[0.06] text-[#09090B]"
                   >
                     <span className="text-[#09090B]/80 shrink-0">{pillar.icon}</span>
                     <span className="text-[11px] font-sans font-semibold tracking-tight truncate">

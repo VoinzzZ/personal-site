@@ -130,8 +130,8 @@ export default function AboutSection({ hasPortrait = false }: AboutSectionProps)
         {/* Main Editorial Statement with Integrated AK Badge */}
         <Reveal delay={0.06}>
           <div className="relative flex flex-col lg:block">
-            {/* Portrait card (9:16, photo goes in public/images/profile.png): centered under the headline on mobile, floated right on desktop */}
-            <div className="order-2 lg:order-none lg:float-right lg:ml-12 lg:mb-4 mt-10 lg:mt-2 shrink-0 w-full lg:w-auto">
+            {/* Portrait card (9:16, photo goes in public/images/profile.png): centered above the headline on mobile, floated right on desktop */}
+            <div className="lg:float-right lg:ml-12 mb-10 lg:mb-4 lg:mt-2 shrink-0 w-full lg:w-auto">
               <div className="relative rounded-2xl overflow-hidden aspect-[9/16] w-56 sm:w-60 lg:w-52 border border-border bg-card shadow-xl group select-none mx-auto lg:mx-0">
                 {hasPortrait ? (
                   <Image

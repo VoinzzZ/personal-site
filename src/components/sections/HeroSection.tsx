@@ -29,7 +29,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="sticky top-12 md:top-14 z-0 -mx-4 sm:-mx-6 lg:-mx-8 -mt-6 px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:py-8 lg:py-0 min-h-[70svh] lg:min-h-[calc(100svh-3.5rem)] flex flex-col justify-center lg:justify-center"
+      className="sticky top-12 md:top-14 z-0 -mx-4 sm:-mx-6 lg:-mx-8 -mt-6 px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:py-8 lg:py-0 min-h-[85svh] lg:min-h-[calc(100svh-3.5rem)] flex flex-col justify-center lg:justify-center"
     >
       {/* Full-bleed rich #FD5903 Orange background with subtle cinematic vignette */}
       <div

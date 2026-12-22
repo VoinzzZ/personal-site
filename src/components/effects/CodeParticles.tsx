@@ -42,7 +42,7 @@ export default function CodeParticles({
     let width = 0;
     let height = 0;
     let touchTimer: NodeJS.Timeout | null = null;
-    let isHeroInView = true;
+    let isHeroInView = typeof window !== "undefined" ? window.scrollY < window.innerHeight : true;
 
     // Line segments of "</>" in normalized coords
     // 1: (110, 45) -> (40, 120)
@@ -139,7 +139,7 @@ export default function CodeParticles({
       // Sample grid points with integer step 4 (dense & perfectly indexed)
       const imgData = offCtx.getImageData(0, 0, sWidth, sHeight);
       const data = imgData.data;
-      const step = 4;
+      const step = 7;
       const points: { x: number; y: number }[] = [];
 
       for (let y = 0; y < sHeight; y += step) {
@@ -191,14 +191,14 @@ export default function CodeParticles({
           vy: 0,
           wanderAngle: rand * Math.PI * 2,
           wanderSpeed: 2.5 + rand * 3.5,
-          size: 2.2 + rand * 0.8,
+          size: 4.8 + rand * 1.4,
           noiseOffset: i * 0.45,
           stiffness: 0.05 + rand * 0.025,
           damping: 0.76 + rand * 0.08,
         };
       });
 
-      drawFrame();
+      startLoop();
     };
 
     const triggerScatter = () => {
@@ -274,9 +274,10 @@ export default function CodeParticles({
 
           moving = true;
         } else {
-          // Magnetic spring return
+          // Magnetic spring return towards home position
           const dx = p.homeX - p.x;
           const dy = p.homeY - p.y;
+
           const ax = dx * p.stiffness;
           const ay = dy * p.stiffness;
 
@@ -284,26 +285,33 @@ export default function CodeParticles({
           p.vy = (p.vy + ay) * p.damping;
           p.x += p.vx;
           p.y += p.vy;
+        }
 
-          if (
-            Math.abs(dx) > 0.3 ||
-            Math.abs(dy) > 0.3 ||
-            Math.abs(p.vx) > 0.05 ||
-            Math.abs(p.vy) > 0.05
-          ) {
-            moving = true;
-          } else {
-            p.x = p.homeX;
-            p.y = p.homeY;
-            p.vx = 0;
-            p.vy = 0;
+        // Living electric jitter at draw-time: smooth settle factor without pop
+        let drawX = p.x;
+        let drawY = p.y;
+
+        if (!isScattered) {
+          const dx = p.homeX - p.x;
+          const dy = p.homeY - p.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const settle = Math.max(0, 1 - dist / 14);
+
+          if (settle > 0) {
+            // High-frequency energetic micro-quiver (~2.8Hz)
+            const jitterX = Math.sin(stepCount * 8.0 + p.noiseOffset * 4.3) * 2.2;
+            const jitterY = Math.cos(stepCount * 8.8 + p.noiseOffset * 3.8) * 2.2;
+            drawX += jitterX * settle;
+            drawY += jitterY * settle;
           }
         }
 
-        ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+        // Sub-pixel rendering for fluid vibration
+        ctx.fillRect(drawX, drawY, p.size, p.size);
       }
 
-      if (moving && !prefersReducedMotion) {
+      // Loop continues while Hero is in view so the subtle electric jitter stays alive
+      if (!prefersReducedMotion && isHeroInView) {
         animId = requestAnimationFrame(render);
       } else {
         isRunning = false;

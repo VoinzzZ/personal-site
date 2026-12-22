@@ -2,114 +2,244 @@
 
 import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
-import { skills } from "@/constants";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import {
+  SiTypescript,
+  SiJavascript,
+  SiGo,
+  SiPhp,
+  SiCplusplus,
+  SiReact,
+  SiNextdotjs,
+  SiFlutter,
+  SiTailwindcss,
+  SiNodedotjs,
+  SiExpress,
+  SiLaravel,
+  SiPrisma,
+  SiPostgresql,
+  SiMongodb,
+  SiMysql,
+  SiSupabase,
+  SiDocker,
+  SiGooglecloud,
+  SiLinux,
+  SiGit,
+  SiPostman,
+} from "react-icons/si";
+import { FaAws } from "react-icons/fa";
+import ClaudeCodeIcon from "@/components/icons/ClaudeCodeIcon";
+import AntigravityIcon from "@/components/icons/AntigravityIcon";
+import CodexIcon from "@/components/icons/CodexIcon";
+import HermesAgentIcon from "@/components/icons/HermesAgentIcon";
+import { IoLogoVercel } from "react-icons/io5";
 
 interface AboutSectionProps {
   hasPortrait?: boolean;
 }
 
+interface TechItem {
+  name: string;
+  icon: React.ReactNode;
+  color: string;
+}
+
 export default function AboutSection({ hasPortrait = false }: AboutSectionProps) {
-  const { messages } = useLanguage();
+  const { language } = useLanguage();
+
+  const techStackRows: {
+    category: string;
+    items: TechItem[];
+  }[] = [
+    {
+      category: language === "id" ? "Bahasa" : "Languages",
+      items: [
+        { name: "TypeScript", icon: <SiTypescript />, color: "#3178C6" },
+        { name: "JavaScript", icon: <SiJavascript />, color: "#F7DF1E" },
+        { name: "Go", icon: <SiGo />, color: "#00ADD8" },
+        { name: "PHP", icon: <SiPhp />, color: "#777BB4" },
+        { name: "C++", icon: <SiCplusplus />, color: "#00599C" },
+      ],
+    },
+    {
+      category: "Frontend & Mobile",
+      items: [
+        { name: "React", icon: <SiReact />, color: "#61DAFB" },
+        { name: "Next.js", icon: <SiNextdotjs />, color: "currentColor" },
+        { name: "React Native", icon: <SiReact />, color: "#61DAFB" },
+        { name: "Flutter", icon: <SiFlutter />, color: "#47C5FB" },
+        { name: "Tailwind CSS", icon: <SiTailwindcss />, color: "#06B6D4" },
+      ],
+    },
+    {
+      category: language === "id" ? "Backend & Basis Data" : "Backend & DB",
+      items: [
+        { name: "Node.js", icon: <SiNodedotjs />, color: "#339933" },
+        { name: "Express.js", icon: <SiExpress />, color: "currentColor" },
+        { name: "Laravel", icon: <SiLaravel />, color: "#FF2D20" },
+        { name: "Prisma", icon: <SiPrisma />, color: "currentColor" },
+        { name: "PostgreSQL", icon: <SiPostgresql />, color: "#4169E1" },
+        { name: "MongoDB", icon: <SiMongodb />, color: "#47A248" },
+        { name: "MySQL", icon: <SiMysql />, color: "#4479A1" },
+        { name: "Supabase", icon: <SiSupabase />, color: "#3FCF8E" },
+      ],
+    },
+    {
+      category: language === "id" ? "Infrastruktur & Alat" : "Infra & Tools",
+      items: [
+        { name: "Docker", icon: <SiDocker />, color: "#2496ED" },
+        { name: "AWS", icon: <FaAws />, color: "#FF9900" },
+        { name: "GCP", icon: <SiGooglecloud />, color: "#4285F4" },
+        { name: "Linux", icon: <SiLinux />, color: "currentColor" },
+        { name: "Git", icon: <SiGit />, color: "#F05032" },
+        { name: "Vercel", icon: <IoLogoVercel />, color: "currentColor" },
+        { name: "Postman", icon: <SiPostman />, color: "#FF6C37" },
+      ],
+    },
+    {
+      category: language === "id" ? "AI & Agen Mandiri" : "AI & Autonomous Tools",
+      items: [
+        { name: "Claude Code", icon: <ClaudeCodeIcon />, color: "currentColor" },
+        { name: "Antigravity", icon: <AntigravityIcon />, color: "currentColor" },
+        { name: "Codex", icon: <CodexIcon />, color: "currentColor" },
+        { name: "Hermes Agent", icon: <HermesAgentIcon />, color: "currentColor" },
+      ],
+    },
+  ];
 
   return (
-    <section
-      id="about"
-      className="py-20 sm:py-28 scroll-mt-20"
-    >
-      <div className="w-full max-w-5xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left column: narrow editorial prose & tools */}
-          <div className="lg:col-span-7 space-y-8">
-            <Reveal>
-              <div className="text-xs text-muted-foreground font-mono mb-3 tracking-widest">
-                01
-              </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground font-sans tracking-tight leading-tight mb-6">
-                {messages.about.heading}
-              </h2>
-              <p className="text-base sm:text-lg text-foreground/90 font-sans leading-relaxed max-w-[60ch]">
-                {messages.about.summary}
-              </p>
-            </Reveal>
-
-            {/* Technologies & Tools list */}
-            <Reveal delay={0.12}>
-              <h4 className="text-xs font-mono uppercase tracking-[0.16em] text-muted-foreground mb-3">
-                {messages.about.techStackTitle}
-              </h4>
-              <p className="text-sm text-muted-foreground font-sans leading-relaxed max-w-[55ch]">
-                {skills.map((skill) => skill.name).join(" · ")}
-              </p>
-            </Reveal>
+    <section id="about" className="py-20 sm:py-28 lg:py-32 scroll-mt-20">
+      <div className="w-full max-w-6xl mx-auto space-y-16 sm:space-y-20">
+        {/* Top Header: Accent Label & Number */}
+        <Reveal>
+          <div className="flex items-center justify-between border-b border-border pb-4 mb-6 sm:mb-10">
+            <div className="flex items-center gap-2.5">
+              <span className="h-2 w-2 rounded-full bg-brand-strong animate-pulse" aria-hidden="true" />
+              <h3 className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] font-bold text-brand-strong">
+                {language === "id" ? "TENTANG SAYA" : "ABOUT ME"}
+              </h3>
+            </div>
+            <span className="font-mono text-xs sm:text-sm tracking-widest text-muted-foreground select-none">
+              01
+            </span>
           </div>
+        </Reveal>
 
-          {/* Right column: Frameless Portrait Canvas + Focus Areas */}
-          <div className="lg:col-span-5 relative space-y-6">
-            <Reveal delay={0.08}>
-              {/* Frameless Portrait Canvas with CSS Masking */}
-              <div
-                className="relative w-full aspect-[4/3] sm:aspect-[16/10] overflow-hidden select-none"
-                style={{
-                  WebkitMaskImage:
-                    "linear-gradient(to bottom, black 75%, transparent 100%), linear-gradient(to left, black 70%, transparent 100%)",
-                  WebkitMaskComposite: "source-in",
-                  maskImage:
-                    "linear-gradient(to bottom, black 75%, transparent 100%), linear-gradient(to left, black 70%, transparent 100%)",
-                  maskComposite: "intersect",
-                }}
-              >
+        {/* Main Editorial Statement with Integrated AK Badge */}
+        <Reveal delay={0.06}>
+          <div className="relative flex flex-col lg:block">
+            {/* Desktop floating portrait placeholder on right side near lower-middle */}
+            <div className="order-2 lg:order-none lg:float-right lg:ml-12 lg:mb-4 mt-8 lg:mt-2 shrink-0">
+              <div className="relative rounded-2xl overflow-hidden aspect-square w-36 sm:w-40 md:w-44 border border-border bg-card shadow-xl group select-none">
                 {hasPortrait ? (
                   <Image
                     src="/images/profile.png"
                     alt="Antony Kurniawan Portrait"
                     fill
-                    sizes="(max-width: 1024px) 100vw, 35vw"
-                    className="object-cover object-top opacity-90 dark:opacity-80 transition-opacity duration-700"
+                    sizes="(max-width: 768px) 144px, 176px"
+                    className="object-cover object-top opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                   />
                 ) : (
-                  /* High-End Atmospheric Placeholder with AK Monogram */
-                  <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
                     <div
-                      className="absolute inset-0 opacity-40 dark:opacity-30"
+                      className="absolute inset-0 opacity-25 dark:opacity-30"
                       style={{
                         background:
-                          "radial-gradient(circle at 75% 25%, var(--brand), transparent 55%), radial-gradient(circle at 25% 75%, rgba(253, 89, 3, 0.35), transparent 60%)",
+                          "radial-gradient(circle at 60% 40%, var(--brand), transparent 65%)",
                       }}
                     />
-                    <span
-                      aria-hidden="true"
-                      className="font-display font-extrabold text-[12rem] sm:text-[14rem] leading-none text-foreground/[0.05] dark:text-foreground/[0.08] select-none tracking-tighter"
-                    >
+                    <span className="font-display font-black text-6xl text-foreground/20 tracking-tighter select-none">
                       AK
+                    </span>
+                    <span className="font-mono text-[9px] uppercase tracking-widest text-brand-strong font-semibold mt-2">
+                      SURABAYA, ID
                     </span>
                   </div>
                 )}
               </div>
+            </div>
 
-              {/* Focus Areas list (Direct on canvas, clean hairline divider) */}
-              <div className="space-y-3 pt-4 border-t border-border/60">
-                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-muted-foreground pb-2">
-                  <span>{messages.about.focusAreasTitle}</span>
-                  <span className="h-1 w-1 rounded-full bg-brand" aria-hidden="true" />
-                </div>
-                {messages.hero.services.map((service, idx) => (
-                  <div
-                    key={service}
-                    className="flex items-center justify-between text-xs sm:text-sm font-sans font-medium text-foreground/90 group"
-                  >
-                    <span className="group-hover:text-brand-strong transition-colors duration-150">
-                      {service}
-                    </span>
-                    <span className="font-mono text-[11px] text-muted-foreground/60">
-                      0{idx + 1}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
+            {/* Asymmetric Staggered Headline — Punchy 4-5 Balanced Lines */}
+            <h2 className="font-display font-extrabold uppercase tracking-tight text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] leading-[0.98] sm:leading-[0.95] text-left md:indent-[18%] lg:indent-[22%] max-w-[19ch] sm:max-w-[22ch] lg:max-w-none">
+              {language === "id" ? (
+                <>
+                  <span className="text-[#18181B] dark:text-[#FAFAFA]">
+                    SAYA MEMBANGUN APLIKASI WEB & MOBILE
+                  </span>{" "}
+                  <span className="text-neutral-500 dark:text-neutral-400 font-bold">
+                    mulai dari
+                  </span>{" "}
+                  <span className="text-[#18181B] dark:text-[#FAFAFA]">
+                    BACKEND YANG ANDAL HINGGA ANTARMUKA YANG BERSIH.
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="text-[#18181B] dark:text-[#FAFAFA]">
+                    I BUILD WEB & MOBILE APPLICATIONS
+                  </span>{" "}
+                  <span className="text-neutral-500 dark:text-neutral-400 font-bold">
+                    from
+                  </span>{" "}
+                  <span className="text-[#18181B] dark:text-[#FAFAFA]">
+                    RELIABLE BACKENDS TO CLEAN USER INTERFACES.
+                  </span>
+                </>
+              )}
+            </h2>
+
+            <div className="clear-both" />
           </div>
-        </div>
+        </Reveal>
+
+        {/* Tech Stack Block: 4 Clean Rows with Floating Logos */}
+        <Reveal delay={0.12}>
+          <div className="pt-10 sm:pt-14 border-t border-border space-y-6">
+            <div className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-strong" aria-hidden="true" />
+              <h4 className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-brand-strong">
+                {language === "id" ? "KEAHLIAN TEKNOLOGI" : "CORE ENGINEERING"}
+              </h4>
+            </div>
+
+            <div className="divide-y divide-border/60">
+              {techStackRows.map((row, rowIdx) => (
+                <div
+                  key={row.category}
+                  className="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-8 group"
+                >
+                  <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground font-semibold sm:w-44 shrink-0">
+                    {row.category}
+                  </span>
+
+                  {/* Skills Grid: The ENTIRE card (badge + icon + label) floats gently as ONE cohesive unit */}
+                  <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 flex-1">
+                    {row.items.map((item, idx) => (
+                      <span
+                        key={item.name}
+                        className="animate-gentle-float inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border/70 bg-card/80 hover:border-brand-strong/50 hover:bg-card text-xs sm:text-sm font-sans font-medium text-[#18181B] dark:text-[#FAFAFA] transition-all duration-200 hover:-translate-y-1 shadow-sm group/item cursor-default select-none"
+                        style={{
+                          animationDelay: `-${((rowIdx * 0.8 + idx * 0.45) % 3.5).toFixed(2)}s`,
+                        }}
+                      >
+                        <span
+                          className="text-sm sm:text-base transition-transform duration-200 group-hover/item:scale-110 inline-flex items-center justify-center"
+                          style={{
+                            color: item.color === "currentColor" ? undefined : item.color,
+                          }}
+                          aria-hidden="true"
+                        >
+                          {item.icon}
+                        </span>
+                        <span>{item.name}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

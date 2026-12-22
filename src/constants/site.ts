@@ -9,4 +9,6 @@ export const site = {
   whatsapp: "https://wa.me/6289675653497",
   github: "https://github.com/VoinzzZ",
   linkedin: "https://www.linkedin.com/in/antony-kurniawan",
+  instagram: "https://www.instagram.com/voinz_/",
+  discord: "https://discord.com/users/voinz",
 } as const;

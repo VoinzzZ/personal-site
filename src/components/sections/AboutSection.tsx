@@ -160,7 +160,7 @@ export default function AboutSection({ hasPortrait = false }: AboutSectionProps)
             </div>
 
             {/* Asymmetric Staggered Headline — Punchy 4-5 Balanced Lines */}
-            <h2 className="font-display font-extrabold uppercase tracking-tight text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] leading-[0.96] sm:leading-[0.95] text-left md:indent-[18%] lg:indent-[22%] w-full">
+            <h2 className="font-display font-extrabold uppercase tracking-tight text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] leading-[0.96] sm:leading-[0.95] text-center lg:text-left lg:indent-[22%] w-full">
               {language === "id" ? (
                 <>
                   <span className="text-[#18181B] dark:text-[#FAFAFA]">
@@ -204,7 +204,7 @@ export default function AboutSection({ hasPortrait = false }: AboutSectionProps)
         {/* Tech Stack Block: 4 Clean Rows with Floating Logos */}
         <Reveal delay={0.12}>
           <div className="pt-10 sm:pt-14 border-t border-border space-y-6">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-center sm:justify-start gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-brand-strong" aria-hidden="true" />
               <h4 className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-brand-strong">
                 {language === "id" ? "KEAHLIAN TEKNOLOGI" : "CORE ENGINEERING"}
@@ -215,14 +215,14 @@ export default function AboutSection({ hasPortrait = false }: AboutSectionProps)
               {techStackRows.map((row, rowIdx) => (
                 <div
                   key={row.category}
-                  className="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-8 group"
+                  className="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-8 group text-center sm:text-left"
                 >
-                  <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground font-semibold sm:w-44 shrink-0">
+                  <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground font-semibold sm:w-44 shrink-0 text-center sm:text-left">
                     {row.category}
                   </span>
 
-                  {/* Skills Grid: The ENTIRE card (badge + icon + label) floats gently as ONE cohesive unit */}
-                  <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 flex-1">
+                  {/* Skills Grid: Centered on mobile layout, left-aligned on desktop */}
+                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3 flex-1">
                     {row.items.map((item, idx) => (
                       <span
                         key={item.name}

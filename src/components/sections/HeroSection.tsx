@@ -97,7 +97,7 @@ export default function HeroSection() {
             {/* Subheadline Tagline with balanced editorial first-line indent */}
             <motion.p
               {...itemMotion(0.18)}
-              className="text-sm sm:text-lg md:text-xl text-[#09090B]/85 font-normal font-sans leading-relaxed tracking-normal indent-6 sm:indent-12 md:indent-16 max-w-[46ch] mb-6 sm:mb-8"
+              className="text-sm sm:text-base md:text-xl text-[#09090B]/90 font-normal font-sans leading-relaxed tracking-normal indent-0 sm:indent-12 md:indent-16 max-w-[46ch] mb-6 sm:mb-8"
             >
               {messages.hero.tagline}
             </motion.p>
@@ -139,7 +139,7 @@ export default function HeroSection() {
               {...itemMotion(0.26)}
               role="group"
               aria-label={messages.hero.connect}
-              className="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full py-1"
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-2.5 w-full py-1"
             >
               <span className="text-[11px] font-mono uppercase tracking-widest text-[#09090B]/85 font-semibold mr-1 hidden lg:inline-block select-none shrink-0">
                 {messages.hero.connect}:

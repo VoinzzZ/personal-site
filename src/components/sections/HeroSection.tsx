@@ -4,7 +4,7 @@ import { useRef } from "react";
 import CodeParticles from "@/components/effects/CodeParticles";
 
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, FileText, Mail, Code2, Smartphone, Database, Network } from "lucide-react";
+import { ArrowUpRight, FileText, Mail } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaWhatsapp, FaInstagram, FaDiscord } from "react-icons/fa6";
 import { site } from "@/constants";
 import { useLanguage } from "@/i18n/LanguageProvider";
@@ -26,29 +26,10 @@ export default function HeroSection() {
     },
   });
 
-  const focusPillars = [
-    {
-      title: language === "id" ? "Full-Stack Web" : "Full-Stack Web",
-      icon: <Code2 className="h-3.5 w-3.5" />,
-    },
-    {
-      title: language === "id" ? "Mobile (Flutter)" : "Mobile (Flutter)",
-      icon: <Smartphone className="h-3.5 w-3.5" />,
-    },
-    {
-      title: language === "id" ? "Backend & APIs" : "Backend & APIs",
-      icon: <Database className="h-3.5 w-3.5" />,
-    },
-    {
-      title: language === "id" ? "Jaringan (TCP/IP)" : "Network (TCP/IP)",
-      icon: <Network className="h-3.5 w-3.5" />,
-    },
-  ];
-
   return (
     <section
       id="hero"
-      className="sticky top-12 md:top-14 z-0 -mx-4 sm:-mx-6 lg:-mx-8 -mt-6 px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:py-8 lg:py-0 lg:min-h-[calc(100svh-3.5rem)] flex flex-col justify-center lg:justify-center"
+      className="sticky top-12 md:top-14 z-0 -mx-4 sm:-mx-6 lg:-mx-8 -mt-6 px-4 sm:px-6 lg:px-8 pt-6 pb-10 sm:py-8 lg:py-0 min-h-[70svh] lg:min-h-[calc(100svh-3.5rem)] flex flex-col justify-center lg:justify-center"
     >
       {/* Full-bleed rich #FD5903 Orange background with subtle cinematic vignette */}
       <div
@@ -71,7 +52,7 @@ export default function HeroSection() {
               {/* Status & Availability Eyebrow */}
               <motion.div
                 {...itemMotion(0)}
-                className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-1.5 sm:gap-3 font-mono text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] text-[#09090B] mb-2.5 sm:mb-4 select-none"
+                className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-1.5 sm:gap-3 font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.22em] text-[#09090B] mb-2.5 sm:mb-4 select-none"
               >
                 <span className="inline-flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#09090B] animate-pulse" aria-hidden="true" />
@@ -83,7 +64,7 @@ export default function HeroSection() {
 
               {/* Giant Poster Headline in deep solid black with fade through Y and W */}
               <motion.div {...itemMotion(0.06)} className="mb-3.5 sm:mb-6 select-none">
-                <h1 className="font-display font-extrabold uppercase tracking-tight sm:tracking-tighter leading-[0.88] sm:leading-[0.86] text-[3.4rem] xs:text-[3.8rem] sm:text-7xl md:text-8xl lg:text-9xl xl:text-[9.5rem] text-[#09090B]">
+                <h1 className="font-display font-extrabold uppercase tracking-tight sm:tracking-tighter leading-[0.88] sm:leading-[0.86] text-[19vw] sm:text-7xl md:text-8xl lg:text-9xl xl:text-[9.5rem] text-[#09090B]">
                   <span className="block">
                     <span
                       className="inline-block text-[#09090B] lg:[-webkit-mask-image:linear-gradient(to_right,black_0%,black_82%,rgba(0,0,0,0.4)_89%,transparent_95%)] lg:[mask-image:linear-gradient(to_right,black_0%,black_82%,rgba(0,0,0,0.4)_89%,transparent_95%)]"
@@ -104,12 +85,12 @@ export default function HeroSection() {
               {/* Specialty Roles Pills (Creative Mobile/Tablet Density) */}
               <motion.div
                 {...itemMotion(0.12)}
-                className="flex lg:hidden flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-3.5 select-none"
+                className="flex lg:hidden flex-wrap items-center justify-center gap-2 mb-5 select-none"
               >
                 {messages.hero.roles.map((role) => (
                   <span
                     key={role}
-                    className="inline-flex items-center px-2.5 py-1 rounded-full border border-black/20 bg-black/10 font-mono text-[10px] font-semibold text-[#09090B]"
+                    className="inline-flex items-center px-3 py-1.5 rounded-full border border-black/20 bg-black/10 font-mono text-xs font-semibold text-[#09090B]"
                   >
                     {role}
                   </span>
@@ -119,40 +100,22 @@ export default function HeroSection() {
               {/* Subheadline Tagline */}
               <motion.p
                 {...itemMotion(0.16)}
-                className="text-xs xs:text-sm sm:text-base md:text-xl text-[#09090B]/90 font-normal font-sans leading-relaxed tracking-normal indent-0 lg:indent-16 max-w-[46ch] mx-auto lg:mx-0 mb-4 sm:mb-6"
+                className="text-[15px] sm:text-base md:text-xl text-[#09090B]/90 font-normal font-sans leading-relaxed tracking-normal indent-0 lg:indent-16 max-w-[46ch] mx-auto lg:mx-0 mb-6 sm:mb-6"
               >
                 {messages.hero.tagline}
               </motion.p>
-
-              {/* Mobile-Only Engineering Pillars Grid (Fills vertical void with high-value technical badges) */}
-              <motion.div
-                {...itemMotion(0.20)}
-                className="grid grid-cols-2 gap-2 lg:hidden w-full mb-5"
-              >
-                {focusPillars.map((pillar) => (
-                  <div
-                    key={pillar.title}
-                    className="flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-black/15 bg-black/[0.06] text-[#09090B]"
-                  >
-                    <span className="text-[#09090B]/80 shrink-0">{pillar.icon}</span>
-                    <span className="text-[11px] font-sans font-semibold tracking-tight truncate">
-                      {pillar.title}
-                    </span>
-                  </div>
-                ))}
-              </motion.div>
             </div>
 
             {/* Action Buttons on Mobile / Tablet (Unduh CV + Mulai Proyek in crisp white) */}
             <motion.div
               {...itemMotion(0.24)}
-              className="flex lg:hidden items-center gap-2.5 sm:gap-3 w-full mb-4"
+              className="flex lg:hidden items-center gap-3 w-full mb-5"
             >
               {/* Download CV */}
               <a
                 href="/cv.pdf"
                 download="antony_kurniawan_CV.pdf"
-                className="inline-flex items-center justify-center gap-1.5 flex-1 px-3 py-2.5 sm:py-3 rounded-xl border border-black/25 bg-black/10 text-xs font-sans font-semibold text-[#09090B] hover:bg-black/20 active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
+                className="inline-flex items-center justify-center gap-1.5 flex-1 px-3 py-3.5 rounded-xl border border-black/25 bg-black/10 text-sm font-sans font-semibold text-[#09090B] hover:bg-black/20 active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
               >
                 <FileText className="h-3.5 w-3.5 opacity-80" />
                 <span>{messages.hero.ctaSecondary}</span>
@@ -166,7 +129,7 @@ export default function HeroSection() {
                   e.preventDefault();
                   document.getElementById("contact")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
                 }}
-                className="inline-flex items-center justify-center gap-1.5 flex-1 px-3 py-2.5 sm:py-3 rounded-xl bg-white text-[#09090B] font-sans text-xs font-bold shadow-md shadow-black/10 hover:bg-white/90 active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
+                className="inline-flex items-center justify-center gap-1.5 flex-1 px-3 py-3.5 rounded-xl bg-white text-[#09090B] font-sans text-sm font-bold shadow-md shadow-black/10 hover:bg-white/90 active:scale-[0.98] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
               >
                 <span>{messages.hero.ctaProject}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -190,7 +153,7 @@ export default function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub Profile"
-                className="inline-flex items-center gap-2 h-9 w-9 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
+                className="inline-flex items-center gap-2 h-11 w-11 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
               >
                 <FaGithub className="h-4 w-4" />
                 <span className="hidden sm:inline">GitHub</span>
@@ -202,7 +165,7 @@ export default function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn Profile"
-                className="inline-flex items-center gap-2 h-9 w-9 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
+                className="inline-flex items-center gap-2 h-11 w-11 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
               >
                 <FaLinkedinIn className="h-4 w-4" />
                 <span className="hidden sm:inline">LinkedIn</span>
@@ -214,7 +177,7 @@ export default function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram Profile"
-                className="inline-flex items-center gap-2 h-9 w-9 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
+                className="inline-flex items-center gap-2 h-11 w-11 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
               >
                 <FaInstagram className="h-4 w-4" />
                 <span className="hidden sm:inline">Instagram</span>
@@ -226,7 +189,7 @@ export default function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Discord Profile"
-                className="inline-flex items-center gap-2 h-9 w-9 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
+                className="inline-flex items-center gap-2 h-11 w-11 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
               >
                 <FaDiscord className="h-4 w-4" />
                 <span className="hidden sm:inline">Discord</span>
@@ -238,7 +201,7 @@ export default function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp Chat"
-                className="inline-flex items-center gap-2 h-9 w-9 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
+                className="inline-flex items-center gap-2 h-11 w-11 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
               >
                 <FaWhatsapp className="h-4 w-4" />
                 <span className="hidden sm:inline">WhatsApp</span>
@@ -248,7 +211,7 @@ export default function HeroSection() {
               <a
                 href={`mailto:${site.email}`}
                 aria-label="Email Antony"
-                className="inline-flex items-center gap-2 h-9 w-9 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
+                className="inline-flex items-center gap-2 h-11 w-11 sm:h-auto sm:w-auto sm:px-3.5 sm:py-2.5 justify-center rounded-xl bg-[#09090B] text-[#FAFAFA] font-sans text-xs sm:text-sm font-semibold transition-all duration-150 hover:opacity-90 hover:-translate-y-0.5 shadow-sm shadow-black/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shrink-0"
               >
                 <Mail className="h-4 w-4" />
                 <span className="hidden sm:inline">Email</span>

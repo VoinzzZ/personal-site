@@ -14,7 +14,7 @@ export const translations = {
       closeMenu: "Close navigation menu",
     },
     hero: {
-      eyebrow: "Portfolio",
+      eyebrow: "Personal Site",
       roles: ["Software Engineer", "Full Stack Developer", "Network Engineer"],
       tagline:
         "Engineering clean software architectures, scalable backend systems, and modern digital experiences.",
@@ -140,7 +140,7 @@ export const translations = {
       closeMenu: "Tutup menu navigasi",
     },
     hero: {
-      eyebrow: "Portofolio",
+      eyebrow: "Personal Site",
       roles: ["Software Engineer", "Full Stack Developer", "Network Engineer"],
       tagline:
         "Membangun arsitektur perangkat lunak yang bersih, sistem backend terukur, dan pengalaman digital modern.",

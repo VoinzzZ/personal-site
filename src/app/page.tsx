@@ -29,7 +29,7 @@ export default async function Home() {
       <HeroSection />
 
       {/* Curtain sheet scrolls up and covers the hero with a smooth rounded overlap & shadow */}
-      <div className="relative z-20 w-screen left-1/2 -translate-x-1/2 bg-background -mt-10 sm:-mt-14 lg:mt-0 rounded-t-[2.5rem] sm:rounded-t-[3.5rem] border-t border-border/70 shadow-[0_-25px_60px_rgba(0,0,0,0.18)] dark:shadow-[0_-25px_60px_rgba(0,0,0,0.6)] -mb-6">
+      <div className="relative z-20 w-screen left-1/2 -translate-x-1/2 bg-background rounded-t-[2.5rem] sm:rounded-t-[3.5rem] border-t border-border/70 shadow-[0_-25px_60px_rgba(0,0,0,0.25)] dark:shadow-[0_-25px_60px_rgba(0,0,0,0.7)] -mb-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AboutSection hasPortrait={hasPortrait} />
           <CareersSection />

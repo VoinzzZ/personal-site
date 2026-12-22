@@ -108,7 +108,7 @@ export default function AboutSection({ hasPortrait = false }: AboutSectionProps)
   ];
 
   return (
-    <section id="about" className="py-20 sm:py-28 lg:py-32 scroll-mt-20">
+    <section id="about" className="pt-16 pb-28 sm:py-28 lg:py-32 scroll-mt-20">
       <div className="w-full max-w-6xl mx-auto space-y-16 sm:space-y-20">
         {/* Top Header: Accent Label & Number */}
         <Reveal>
@@ -128,9 +128,9 @@ export default function AboutSection({ hasPortrait = false }: AboutSectionProps)
         {/* Main Editorial Statement with Integrated AK Badge */}
         <Reveal delay={0.06}>
           <div className="relative flex flex-col lg:block">
-            {/* Desktop floating portrait placeholder on right side near lower-middle */}
-            <div className="order-2 lg:order-none lg:float-right lg:ml-12 lg:mb-4 mt-8 lg:mt-2 shrink-0">
-              <div className="relative rounded-2xl overflow-hidden aspect-square w-36 sm:w-40 md:w-44 border border-border bg-card shadow-xl group select-none">
+            {/* Portrait placeholder: Sleek horizontal banner on mobile, square badge on desktop */}
+            <div className="order-2 lg:order-none lg:float-right lg:ml-12 lg:mb-4 mt-8 lg:mt-2 shrink-0 w-full lg:w-auto">
+              <div className="relative rounded-2xl overflow-hidden aspect-[21/9] sm:aspect-[16/9] lg:aspect-square w-full sm:w-56 lg:w-44 border border-border bg-card shadow-xl group select-none mx-auto lg:mx-0">
                 {hasPortrait ? (
                   <Image
                     src="/images/profile.png"
@@ -160,7 +160,7 @@ export default function AboutSection({ hasPortrait = false }: AboutSectionProps)
             </div>
 
             {/* Asymmetric Staggered Headline — Punchy 4-5 Balanced Lines */}
-            <h2 className="font-display font-extrabold uppercase tracking-tight text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] leading-[0.98] sm:leading-[0.95] text-left md:indent-[18%] lg:indent-[22%] max-w-[19ch] sm:max-w-[22ch] lg:max-w-none">
+            <h2 className="font-display font-extrabold uppercase tracking-tight text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.75rem] leading-[0.96] sm:leading-[0.95] text-left md:indent-[18%] lg:indent-[22%] w-full">
               {language === "id" ? (
                 <>
                   <span className="text-[#18181B] dark:text-[#FAFAFA]">
@@ -169,8 +169,11 @@ export default function AboutSection({ hasPortrait = false }: AboutSectionProps)
                   <span className="text-neutral-500 dark:text-neutral-400 font-bold">
                     mulai dari
                   </span>{" "}
+                  <span className="text-neutral-500 dark:text-neutral-400 font-bold">
+                    BACKEND
+                  </span>{" "}
                   <span className="text-[#18181B] dark:text-[#FAFAFA]">
-                    BACKEND YANG ANDAL HINGGA ANTARMUKA YANG BERSIH.
+                    YANG ANDAL HINGGA ANTARMUKA YANG BERSIH.
                   </span>
                 </>
               ) : (
@@ -182,7 +185,13 @@ export default function AboutSection({ hasPortrait = false }: AboutSectionProps)
                     from
                   </span>{" "}
                   <span className="text-[#18181B] dark:text-[#FAFAFA]">
-                    RELIABLE BACKENDS TO CLEAN USER INTERFACES.
+                    RELIABLE
+                  </span>{" "}
+                  <span className="text-neutral-500 dark:text-neutral-400 font-bold">
+                    BACKENDS
+                  </span>{" "}
+                  <span className="text-[#18181B] dark:text-[#FAFAFA]">
+                    TO CLEAN USER INTERFACES.
                   </span>
                 </>
               )}

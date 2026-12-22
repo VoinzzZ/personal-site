@@ -5,6 +5,8 @@ export const site = {
   location: "Surabaya City, Indonesia",
   availability: "Available for Remote & Local WFO",
   email: "antonynugroho467@gmail.com",
+  phone: "+62-896-7565-3497",
+  whatsapp: "https://wa.me/6289675653497",
   github: "https://github.com/VoinzzZ",
   linkedin: "https://www.linkedin.com/in/antony-kurniawan",
 } as const;

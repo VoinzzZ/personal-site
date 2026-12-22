@@ -5,14 +5,21 @@ import { getPosts } from "@/lib/blog";
 
 const experienceContext = Object.entries(translations)
   .map(([language, messages]) => {
-    const experiences = messages.careers.experiences
+    const education = messages.careers.education
       .map(
-        (experience) =>
-          `- ${experience.role}, ${experience.company} (${experience.location}; ${experience.period}): ${experience.highlights.join(" ")}`,
+        (item) =>
+          `- [Education] ${item.role}, ${item.company} (${item.location}; ${item.period}): ${item.highlights.join(" ")}`,
       )
       .join("\n");
 
-    return `${language.toUpperCase()}\nProfile: ${messages.about.summary}\nExperiences:\n${experiences}`;
+    const experiences = messages.careers.experiences
+      .map(
+        (experience) =>
+          `- [Experience] ${experience.role}, ${experience.company} (${experience.location}; ${experience.period}): ${experience.highlights.join(" ")}`,
+      )
+      .join("\n");
+
+    return `${language.toUpperCase()}\nProfile: ${messages.about.summary}\nEducation:\n${education}\nWork Experiences:\n${experiences}`;
   })
   .join("\n\n");
 

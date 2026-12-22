@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useReducedMotion } from "motion/react";
-import { useLanguage } from "@/i18n/LanguageProvider";
 
 interface LetterParticle {
   char: string;
@@ -14,8 +13,9 @@ interface LetterParticle {
   vy: number;
   rot: number;
   vRot: number;
-  restY: number;
-  restRot: number;
+  depth: number; // 0 = floor, 1 = top of the pile
+  floorY: number; // fixed at first floor contact; NaN while airborne
+  delay: number; // frames before letting go
   colorType: "foreground" | "brand";
   stiffness: number;
   damping: number;
@@ -27,8 +27,6 @@ export default function FallingNameSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  const { language } = useLanguage();
-  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -132,6 +130,14 @@ export default function FallingNameSection() {
       return { points: sampled, fontSize: testSize };
     };
 
+    // Uneven mounds, reshuffled on every drop so the pile never lands the same way
+    let pilePhase = Math.random() * Math.PI * 2;
+    const restYAt = (p: { x: number; depth: number }) => {
+      const mound =
+        (Math.sin(p.x * 0.011 + pilePhase) + Math.sin(p.x * 0.027 + pilePhase * 2.3) + 2) / 4;
+      return height - 12 - p.depth * height * (0.05 + 0.15 * mound);
+    };
+
     const buildSimulation = () => {
       if (disposed) return;
       const rect = container.getBoundingClientRect();
@@ -150,34 +156,29 @@ export default function FallingNameSection() {
       currentSpriteSize = Math.max(6, Math.round(fontSize / 16));
       createSprites(currentSpriteSize, isDark);
 
-      // Floor heightmap for natural pile pile-up
-      const floorY = height - 18;
-      const colWidth = 20;
-      const numCols = Math.ceil(width / colWidth);
-      const colHeights = new Array(numCols).fill(0);
-
       particles = points.map((pt, i) => {
         const rand = (Math.sin(i * 7919) + 1) / 2;
         const char = ALPHABET[Math.floor(rand * ALPHABET.length)];
         const isBrand = Math.random() < 0.12;
 
-        const colIdx = Math.max(0, Math.min(numCols - 1, Math.floor(pt.x / colWidth)));
-        colHeights[colIdx] += 2.2 + rand * 1.5;
-        const restY = floorY - Math.min(colHeights[colIdx], 45) + (Math.sin(i * 13) * 3);
-        const restRot = (rand - 0.5) * 1.8;
+        const restRot = (Math.random() - 0.5) * Math.PI * 2;
+        const depth = Math.random();
+        const formed = prefersReducedMotion || isAssembled;
+        const x = formed ? pt.x : 16 + Math.random() * (width - 32);
 
         return {
           char,
           homeX: pt.x,
           homeY: pt.y,
-          x: prefersReducedMotion || isAssembled ? pt.x : pt.x + (Math.sin(i * 37) * 8),
-          y: prefersReducedMotion || isAssembled ? pt.y : restY,
+          x,
+          y: formed ? pt.y : restYAt({ x, depth }),
           vx: 0,
           vy: 0,
-          rot: prefersReducedMotion || isAssembled ? 0 : restRot,
+          rot: formed ? 0 : restRot,
           vRot: 0,
-          restY,
-          restRot,
+          depth,
+          floorY: NaN,
+          delay: 0,
           colorType: isBrand ? "brand" : "foreground",
           stiffness: 0.045 + rand * 0.025,
           damping: 0.78 + rand * 0.06,
@@ -248,6 +249,9 @@ export default function FallingNameSection() {
             p.vx = 0;
             p.vy = 0;
           }
+        } else if (p.delay > 0) {
+          p.delay--;
+          moving = true;
         } else {
           // Chaotic scattered gravity with air resistance and fluttering turbulence
           const gravity = 0.52;
@@ -263,8 +267,10 @@ export default function FallingNameSection() {
           p.vx += Math.sin(p.y * 0.08 + p.rot) * 0.15;
 
           // Floor collision & bounce with organic scatter distribution
-          if (p.y >= p.restY) {
-            p.y = p.restY;
+          const restY = Number.isNaN(p.floorY) ? restYAt(p) : p.floorY;
+          if (p.y >= restY) {
+            p.floorY = restY;
+            p.y = restY;
 
             if (Math.abs(p.vy) > 1.1) {
               p.vy = -p.vy * 0.38; // bounce restitution
@@ -276,7 +282,6 @@ export default function FallingNameSection() {
               p.vy = 0;
               p.vx = 0;
               p.vRot = 0;
-              p.rot = p.restRot;
             }
           } else {
             moving = true;
@@ -376,7 +381,6 @@ export default function FallingNameSection() {
     const handlePointerEnter = (e: PointerEvent) => {
       if (e.pointerType === "mouse") {
         isAssembled = true;
-        setIsHovered(true);
         for (const p of particles) {
           p.vRot = (Math.random() - 0.5) * 0.4;
         }
@@ -386,14 +390,17 @@ export default function FallingNameSection() {
 
     const triggerScatterDrop = () => {
       isAssembled = false;
-      setIsHovered(false);
+      pilePhase = Math.random() * Math.PI * 2;
       for (const p of particles) {
-        // Chaotic explosion impulse: burst in random directions, pop up slightly and tumble wildly
-        const angle = Math.PI * 0.5 + (Math.random() - 0.5) * 2.2; // mostly downward with wide horizontal spread
-        const speed = 4 + Math.random() * 14;
+        // Every direction, own speed, own release time
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 12;
         p.vx = Math.cos(angle) * speed;
-        p.vy = Math.sin(angle) * speed - Math.random() * 3.5;
+        p.vy = Math.sin(angle) * speed * 0.7;
         p.vRot = (Math.random() - 0.5) * 0.75;
+        p.depth = Math.random();
+        p.floorY = NaN;
+        p.delay = Math.floor(Math.random() * 30);
       }
       startLoop();
     };
@@ -421,7 +428,6 @@ export default function FallingNameSection() {
           triggerScatterDrop();
         } else {
           isAssembled = true;
-          setIsHovered(true);
           for (const p of particles) {
             p.vRot = (Math.random() - 0.5) * 0.4;
           }
@@ -500,25 +506,6 @@ export default function FallingNameSection() {
         aria-hidden="true"
         className="absolute inset-0 w-full h-full pointer-events-none"
       />
-
-      {/* Floating Prompt Hint */}
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 w-max max-w-[calc(100%-2rem)] flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full border border-border/60 bg-card/70 backdrop-blur-md text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-muted-foreground transition-all duration-300 pointer-events-none opacity-80 group-hover:opacity-100 group-hover:border-brand-strong/40">
-        <span
-          className={`h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full transition-colors shrink-0 ${
-            isHovered ? "bg-brand-strong" : "bg-muted-foreground/60"
-          }`}
-          aria-hidden="true"
-        />
-        <span className="truncate">
-          {isHovered
-            ? language === "id"
-              ? "Tersusun Magnetik"
-              : "Magnetically Assembled"
-            : language === "id"
-              ? "Sentuh atau hover untuk menyusun"
-              : "Tap or hover to assemble"}
-        </span>
-      </div>
     </section>
   );
 }

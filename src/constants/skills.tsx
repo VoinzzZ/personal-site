@@ -16,6 +16,7 @@ import {
   SiMongodb,
   SiJavascript,
   SiCplusplus,
+  SiDart,
   SiLinux,
   SiGnubash,
   SiGooglecloud,
@@ -45,6 +46,7 @@ export const skills: Skill[] = [
   { name: "Go", icon: <SiGo />, iconColor: "#00ADD8" },
   { name: "PHP", icon: <SiPhp />, iconColor: "#777BB4" },
   { name: "C++", icon: <SiCplusplus />, iconColor: "#00599C" },
+  { name: "Dart", icon: <SiDart />, iconColor: "#0175C2" },
 
   // Frameworks & Libraries
   { name: "React", icon: <SiReact />, iconColor: "#61DAFB" },

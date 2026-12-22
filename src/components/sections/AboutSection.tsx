@@ -9,6 +9,7 @@ import {
   SiGo,
   SiPhp,
   SiCplusplus,
+  SiDart,
   SiReact,
   SiNextdotjs,
   SiFlutter,
@@ -59,6 +60,7 @@ export default function AboutSection({ hasPortrait = false }: AboutSectionProps)
         { name: "Go", icon: <SiGo />, color: "#00ADD8" },
         { name: "PHP", icon: <SiPhp />, color: "#777BB4" },
         { name: "C++", icon: <SiCplusplus />, color: "#00599C" },
+        { name: "Dart", icon: <SiDart />, color: "#0175C2" },
       ],
     },
     {

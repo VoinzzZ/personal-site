@@ -36,7 +36,7 @@ export default function ContactSection() {
               </a>
 
               <a
-                href="https://wa.me/6285194928597"
+                href={site.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-5 py-3 border border-input text-foreground font-sans text-sm font-medium rounded-md hover:border-foreground/50 hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"

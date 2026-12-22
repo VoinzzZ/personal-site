@@ -32,7 +32,7 @@ function getThemeSnapshot(): Theme {
     .split("; ")
     .find((entry) => entry.startsWith(`${THEME_COOKIE_KEY}=`))
     ?.split("=")[1];
-  return cookieTheme === "dark" ? "dark" : "light";
+  return cookieTheme === "light" ? "light" : "dark";
 }
 
 function subscribeToTheme(callback: () => void) {
@@ -55,7 +55,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({
   children,
-  initialTheme = "light",
+  initialTheme = "dark",
 }: {
   children: React.ReactNode;
   initialTheme?: Theme;

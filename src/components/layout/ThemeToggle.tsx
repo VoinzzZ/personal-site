@@ -25,7 +25,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
       onClick={handleClick}
       aria-label={messages.theme.darkMode}
       aria-pressed={isDark}
-      className={`inline-flex h-8 w-8 items-center justify-center rounded-md border border-input bg-card text-foreground transition-colors duration-150 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer ${className}`}
+      className={`inline-flex h-8 w-8 items-center justify-center rounded-md border border-input bg-card text-foreground transition-colors duration-200 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer ${className}`}
     >
       <motion.span
         key={isDark ? "sun" : "moon"}

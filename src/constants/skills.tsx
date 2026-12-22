@@ -3,6 +3,7 @@ import {
   SiTypescript,
   SiGo,
   SiReact,
+  SiFlutter,
   SiNextdotjs,
   SiPostgresql,
   SiPrisma,
@@ -47,6 +48,7 @@ export const skills: Skill[] = [
   // Frameworks & Libraries
   { name: "React", icon: <SiReact />, iconColor: "#61DAFB" },
   { name: "React Native", icon: <SiReact />, iconColor: "#61DAFB" },
+  { name: "Flutter", icon: <SiFlutter />, iconColor: "#02569B" },
   { name: "Next.js", icon: <SiNextdotjs />, iconColor: "#000000" },
   { name: "Express.js", icon: <SiExpress />, iconColor: "#000000" },
   { name: "Laravel", icon: <SiLaravel />, iconColor: "#FF2D20" },

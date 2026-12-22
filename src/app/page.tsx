@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import { cookies } from "next/headers";
 import HeroSection from "@/components/sections/HeroSection";
 import AboutSection from "@/components/sections/AboutSection";
@@ -17,13 +19,24 @@ export default async function Home() {
     .slice(0, 3)
     .map(({ metadata, slug }) => ({ metadata, slug }));
 
+  const hasPortrait = fs.existsSync(
+    path.join(process.cwd(), "public/images/profile.png")
+  );
+
   return (
     <>
+      {/* Sticky Hero section stays pinned underneath as user scrolls */}
       <HeroSection />
-      <AboutSection />
-      <CareersSection />
-      <JournalsSection posts={posts} />
-      <ContactSection />
+
+      {/* Curtain sheet scrolls up and covers the hero with a smooth rounded overlap & shadow */}
+      <div className="relative z-20 w-screen left-1/2 -translate-x-1/2 bg-background rounded-t-[2.5rem] sm:rounded-t-[3.5rem] border-t border-border/70 shadow-[0_-25px_60px_rgba(0,0,0,0.18)] dark:shadow-[0_-25px_60px_rgba(0,0,0,0.6)] -mb-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AboutSection hasPortrait={hasPortrait} />
+          <CareersSection />
+          <JournalsSection posts={posts} />
+          <ContactSection />
+        </div>
+      </div>
     </>
   );
 }

@@ -6,6 +6,7 @@ import AboutSection from "@/components/sections/AboutSection";
 import CareersSection from "@/components/sections/CareersSection";
 import JournalsSection from "@/components/sections/JournalsSection";
 import ContactSection from "@/components/sections/ContactSection";
+import FallingNameSection from "@/components/sections/FallingNameSection";
 import { getPosts } from "@/lib/blog";
 import type { Language } from "@/i18n/translations";
 
@@ -35,6 +36,8 @@ export default async function Home() {
           <CareersSection />
           <JournalsSection posts={posts} />
           <ContactSection />
+          {/* Interactive Outro: Falling Alphabet Letter Name Physics */}
+          <FallingNameSection />
         </div>
       </div>
     </>

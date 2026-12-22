@@ -130,15 +130,15 @@ export default function AboutSection({ hasPortrait = false }: AboutSectionProps)
         {/* Main Editorial Statement with Integrated AK Badge */}
         <Reveal delay={0.06}>
           <div className="relative flex flex-col lg:block">
-            {/* Portrait placeholder: Sleek horizontal banner on mobile, square badge on desktop */}
-            <div className="order-2 lg:order-none lg:float-right lg:ml-12 lg:mb-4 mt-8 lg:mt-2 shrink-0 w-full lg:w-auto">
-              <div className="relative rounded-2xl overflow-hidden aspect-[21/9] sm:aspect-[16/9] lg:aspect-square w-full sm:w-56 lg:w-44 border border-border bg-card shadow-xl group select-none mx-auto lg:mx-0">
+            {/* Portrait card (9:16, photo goes in public/images/profile.png): centered under the headline on mobile, floated right on desktop */}
+            <div className="order-2 lg:order-none lg:float-right lg:ml-12 lg:mb-4 mt-10 lg:mt-2 shrink-0 w-full lg:w-auto">
+              <div className="relative rounded-2xl overflow-hidden aspect-[9/16] w-56 sm:w-60 lg:w-52 border border-border bg-card shadow-xl group select-none mx-auto lg:mx-0">
                 {hasPortrait ? (
                   <Image
                     src="/images/profile.png"
                     alt="Antony Kurniawan Portrait"
                     fill
-                    sizes="(max-width: 768px) 144px, 176px"
+                    sizes="(max-width: 1024px) 240px, 208px"
                     className="object-cover object-top opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                   />
                 ) : (
@@ -150,10 +150,10 @@ export default function AboutSection({ hasPortrait = false }: AboutSectionProps)
                           "radial-gradient(circle at 60% 40%, var(--brand), transparent 65%)",
                       }}
                     />
-                    <span className="font-display font-black text-6xl text-foreground/20 tracking-tighter select-none">
+                    <span className="font-display font-black text-8xl text-foreground/20 tracking-tighter select-none">
                       AK
                     </span>
-                    <span className="font-mono text-[9px] uppercase tracking-widest text-brand-strong font-semibold mt-2">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-brand-strong font-semibold mt-3">
                       SURABAYA, ID
                     </span>
                   </div>

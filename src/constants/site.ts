@@ -1,8 +1,8 @@
 export const site = {
   url: "https://antonykurniawan.is-a.dev",
   name: "Antony Kurniawan",
-  title: "Software Engineer",
-  tagline: "Building clean software architectures and engineering scalable backend systems.",
+  title: "Full Stack Developer",
+  tagline: "Building web and mobile apps end to end, from database design to production deployment.",
   location: "Surabaya City, Indonesia",
   availability: "Available for Remote & Local WFO",
   email: "antonynugroho467@gmail.com",

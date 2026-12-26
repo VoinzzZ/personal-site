@@ -65,7 +65,8 @@ export default function HeroSection() {
               </motion.div>
 
               {/* Giant Poster Headline in deep solid black with fade through Y and W */}
-              <motion.div {...itemMotion(0.06)} className="mb-3.5 sm:mb-6 select-none">
+              {/* no entrance fade: the h1 is the LCP element and must paint with the HTML */}
+              <div className="mb-3.5 sm:mb-6 select-none">
                 <h1 className="font-display font-extrabold uppercase tracking-tight sm:tracking-tighter leading-[0.88] sm:leading-[0.86] text-[19vw] sm:text-7xl md:text-8xl lg:text-9xl xl:text-[9.5rem] text-[#09090B]">
                   <span className="block">
                     <span
@@ -82,7 +83,7 @@ export default function HeroSection() {
                     </span>
                   </span>
                 </h1>
-              </motion.div>
+              </div>
 
               {/* Specialty Roles Pills (Creative Mobile/Tablet Density) */}
               <motion.div

@@ -117,9 +117,9 @@ export default function AboutSection({ hasPortrait = false }: AboutSectionProps)
           <div className="flex items-center justify-between border-b border-border pb-4 mb-6 sm:mb-10">
             <div className="flex items-center gap-2.5">
               <span className="h-2 w-2 rounded-full bg-brand-strong animate-pulse" aria-hidden="true" />
-              <h3 className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] font-bold text-brand-strong">
+              <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.2em] font-bold text-brand-strong">
                 {language === "id" ? "TENTANG SAYA" : "ABOUT ME"}
-              </h3>
+              </p>
             </div>
             <span className="font-mono text-xs sm:text-sm tracking-widest text-muted-foreground select-none">
               01
@@ -208,9 +208,9 @@ export default function AboutSection({ hasPortrait = false }: AboutSectionProps)
           <div className="pt-10 sm:pt-14 border-t border-border space-y-6">
             <div className="flex items-center justify-center sm:justify-start gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-brand-strong" aria-hidden="true" />
-              <h4 className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-brand-strong">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] font-bold text-brand-strong">
                 {language === "id" ? "KEAHLIAN TEKNOLOGI" : "CORE ENGINEERING"}
-              </h4>
+              </p>
             </div>
 
             <div className="divide-y divide-border/60">

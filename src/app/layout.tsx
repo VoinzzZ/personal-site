@@ -35,15 +35,15 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Antony Kurniawan — Software Engineer",
+    default: "Antony Kurniawan — Full Stack Developer",
     template: "%s — Antony Kurniawan",
   },
   description:
-    "Personal portfolio of Antony Kurniawan — Software Engineer & Full Stack Developer specializing in clean architectures and scalable backend systems.",
+    "Personal portfolio of Antony Kurniawan — Full Stack Developer building web and mobile apps end to end, from database design to production deployment. Open for Software Developer, IT Staff, and IT Support roles.",
   openGraph: {
     type: "website",
     siteName: "Antony Kurniawan",
-    title: "Antony Kurniawan — Software Engineer",
+    title: "Antony Kurniawan — Full Stack Developer",
     description: site.tagline,
   },
   twitter: { card: "summary_large_image" },

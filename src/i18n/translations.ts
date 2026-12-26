@@ -15,9 +15,9 @@ export const translations = {
     },
     hero: {
       eyebrow: "Personal Site",
-      roles: ["Software Engineer", "Full Stack Developer", "Network Engineer"],
+      roles: ["Full Stack Developer", "Software Developer", "IT Support"],
       tagline:
-        "Engineering clean software architectures, scalable backend systems, and modern digital experiences.",
+        "Building web and mobile apps end to end, from database design to production deployment.",
       location: "Surabaya City, Indonesia",
       basedIn: "Surabaya, ID",
       basedInLabel: "Based in",
@@ -31,7 +31,7 @@ export const translations = {
         "Full-Stack Web Development",
         "Cross-Platform Mobile (Flutter)",
         "Database Architecture & REST APIs",
-        "Network Infrastructure (TCP/IP)",
+        "Network Troubleshooting & IT Support",
       ],
       connect: "Connect",
     },
@@ -41,7 +41,7 @@ export const translations = {
       techStackTitle: "Tech Stack",
       focusAreasTitle: "Focus Areas",
       summary:
-        "A dedicated Network and Software Engineering student pursuing an Applied Bachelor’s in Telecommunications Engineering. Driven by a strong passion for telecom protocols, network infrastructure, and full-stack development. Continuously expanding technical expertise in backend systems, cross-platform environments, and low-level performance to build reliable, high-availability digital solutions.",
+        "Applied Bachelor’s student in Telecommunications Engineering at PENS (distance learning) and Software Engineering graduate of SMK Negeri 2 Surabaya. I have interned as a software engineer at an energy company and build web and mobile apps for clients independently. I use AI coding assistants to speed up development and debugging, and verify the results with tests. Ready to contribute as an IT Staff, IT Support, Software Developer, or Full-Stack Developer.",
     },
     careers: {
       heading: "Experience & Education",
@@ -80,10 +80,11 @@ export const translations = {
           location: "Surabaya, Indonesia",
           period: "May 2025 - Dec 2025",
           highlights: [
-            "Contributed to building a PLC (Programmable Logic Controller) web monitoring application for PT Pupuk Utilitas Indonesia (PIU)",
-            "Implemented backend (REST API, data processing with Node.js/Express & SQL Server) and frontend (React.js)",
-            "Developed an early warning system feature delivering real-time error codes and handling guides to operators",
-            "Handled office network troubleshooting: resolved IP conflicts and configured new routers to extend Wi-Fi coverage",
+            "Built COD, a PLC monitoring web app for client PT Pupuk Utilitas Indonesia, covering backend (Express.js/Node.js REST API, SQL Server) and frontend (React.js)",
+            "Integrated the React.js UI with the REST API to show PLC device data and early-warning errors for on-duty operators",
+            "Built PLC device management (CRUD) and the error-handling flow through to testing",
+            "Documented the API in Postman (endpoints, requests, responses) for testing and integration",
+            "Handled office network troubleshooting: resolved IP conflicts and installed a new router to extend Wi-Fi coverage",
           ],
         },
         {
@@ -92,9 +93,10 @@ export const translations = {
           location: "Surabaya, Indonesia",
           period: "2026 - Present",
           highlights: [
-            "Developing full-stack web and cross-platform mobile applications independently for clients from schema design and testing to production deployment",
-            "Engineered production client solutions including ATISA (fleet management with Flutter & Supabase) and Zen POS (point of sale with Next.js & Supabase)",
-            "Leveraging AI coding assistants and agent workflows to accelerate feature delivery, debugging, and system reliability",
+            "Developing web and mobile apps for clients independently, from database design and testing to production deployment",
+            "ATISA: fleet management app for Android, iOS, and web with Flutter and Supabase (PostgreSQL, Auth, Storage, RLS)",
+            "Zen POS: point of sale with cashier transactions, stock opname, returns, sales reports, and three roles with audit trail, built with Next.js and Supabase",
+            "Using AI coding assistants to speed up development and debugging, with results verified through tests",
           ],
         },
       ],
@@ -118,7 +120,7 @@ export const translations = {
     contact: {
       heading: "Let's Connect",
       availability:
-        "Open for roles in Software & Backend Engineering, Network & Telecom Systems, or Cloud Infrastructure. Available for Remote, Hybrid, and Local WFO opportunities.",
+        "Open for roles as Software Developer, Full-Stack Developer, IT Staff, or IT Support. Available for Remote, Hybrid, and local WFO in Surabaya.",
       emailCta: "Send Email",
       whatsappCta: "Chat on WhatsApp",
       cvCta: "Download CV",
@@ -141,9 +143,9 @@ export const translations = {
     },
     hero: {
       eyebrow: "Personal Site",
-      roles: ["Software Engineer", "Full Stack Developer", "Network Engineer"],
+      roles: ["Full Stack Developer", "Software Developer", "IT Support"],
       tagline:
-        "Membangun arsitektur perangkat lunak yang bersih, sistem backend terukur, dan pengalaman digital modern.",
+        "Membangun aplikasi web dan mobile secara menyeluruh, dari perancangan database sampai deploy ke produksi.",
       location: "Kota Surabaya, Indonesia",
       basedIn: "Surabaya, ID",
       basedInLabel: "Berbasis di",
@@ -157,7 +159,7 @@ export const translations = {
         "Pengembangan Web Full-Stack",
         "Aplikasi Mobile Lintas Platform (Flutter)",
         "Arsitektur Database & REST API",
-        "Infrastruktur Jaringan (TCP/IP)",
+        "Troubleshooting Jaringan & IT Support",
       ],
       connect: "Sosial",
     },
@@ -167,7 +169,7 @@ export const translations = {
       techStackTitle: "Teknologi",
       focusAreasTitle: "Fokus Bidang",
       summary:
-        "Saya adalah seorang Software & Network Engineering Enthusiast yang berfokus pada integrasi infrastruktur jaringan dan pengembangan perangkat lunak. Memiliki ketertarikan mendalam terhadap protokol telekomunikasi, sistem backend, dan arsitektur full-stack. Saya aktif mengeksplorasi optimasi sistem serta lingkungan cross-platform untuk terus belajar merancang solusi digital yang andal dan efisien.",
+        "Mahasiswa Sarjana Terapan Teknik Telekomunikasi PENS (PJJ) dan lulusan Rekayasa Perangkat Lunak SMK Negeri 2 Surabaya. Berpengalaman magang sebagai software engineer di perusahaan energi dan mengerjakan aplikasi web serta mobile untuk klien secara mandiri. Memanfaatkan AI coding assistant untuk mempercepat pengembangan dan debugging, dengan hasil yang diverifikasi lewat pengujian. Siap berkontribusi sebagai IT Staff, IT Support, Software Developer, maupun Full-Stack Developer.",
     },
     careers: {
       heading: "Pengalaman & Pendidikan",
@@ -206,9 +208,10 @@ export const translations = {
           location: "Surabaya, Indonesia",
           period: "Mei 2025 - Des 2025",
           highlights: [
-            "Berkontribusi membangun aplikasi web monitoring PLC untuk klien PT Pupuk Utilitas Indonesia",
-            "Mengembangkan backend (REST API, pengolahan data dengan Node.js/Express & SQL Server) dan frontend (React.js)",
-            "Mengembangkan fitur sistem peringatan dini berisi kode error dan panduan penanganannya untuk petugas jaga",
+            "Membangun COD, aplikasi web monitoring PLC untuk klien PT Pupuk Utilitas Indonesia, mencakup backend (REST API Express.js/Node.js, SQL Server) dan frontend (React.js)",
+            "Mengintegrasikan antarmuka React.js dengan REST API untuk menampilkan data perangkat PLC dan early warning error bagi petugas jaga",
+            "Membangun fitur pengelolaan perangkat PLC (CRUD) dan alur penanganan error hingga tahap pengujian",
+            "Mendokumentasikan API di Postman (endpoint, request, response) untuk pengujian dan integrasi",
             "Troubleshooting jaringan kantor: mengatasi IP konflik dan memasang router baru untuk memperluas jangkauan Wi-Fi",
           ],
         },
@@ -218,9 +221,10 @@ export const translations = {
           location: "Surabaya, Indonesia",
           period: "2026 - Sekarang",
           highlights: [
-            "Mengembangkan aplikasi web dan mobile untuk klien secara mandiri, mulai dari perancangan skema basis data, pengujian, hingga deploy ke produksi",
-            "Membangun solusi produksi klien seperti ATISA (manajemen armada rental dengan Flutter & Supabase) dan Zen POS (sistem POS toko dengan Next.js & Supabase)",
-            "Aktif memanfaatkan AI coding assistant dan agent workflow untuk mempercepat pengembangan fitur, debugging, dan keandalan sistem",
+            "Mengembangkan aplikasi web dan mobile untuk klien secara mandiri, dari perancangan basis data dan pengujian hingga deploy ke produksi",
+            "ATISA: aplikasi manajemen armada untuk Android, iOS, dan web dengan Flutter dan Supabase (PostgreSQL, Auth, Storage, RLS)",
+            "Zen POS: point of sale dengan transaksi kasir, stock opname, retur, laporan penjualan, dan tiga level peran dengan audit trail, dibangun dengan Next.js dan Supabase",
+            "Memanfaatkan AI coding assistant untuk mempercepat pengembangan dan debugging, dengan hasil yang diverifikasi lewat pengujian",
           ],
         },
       ],
@@ -244,7 +248,7 @@ export const translations = {
     contact: {
       heading: "Mari Terhubung",
       availability:
-        "Terbuka untuk posisi di bidang Software & Backend Engineering, Sistem Jaringan & Telekomunikasi, atau Infrastruktur Cloud. Tersedia untuk peluang Remote, Hybrid, dan WFO lokal.",
+        "Terbuka untuk posisi Software Developer, Full-Stack Developer, IT Staff, atau IT Support. Tersedia untuk Remote, Hybrid, dan WFO lokal di Surabaya.",
       emailCta: "Kirim Email",
       whatsappCta: "Chat WhatsApp",
       cvCta: "Unduh CV",

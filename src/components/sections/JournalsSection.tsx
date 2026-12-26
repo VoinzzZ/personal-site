@@ -25,8 +25,13 @@ interface Post {
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
-export default function JournalsSection({ posts }: { posts: Post[] }) {
+export default function JournalsSection({
+  postsByLang,
+}: {
+  postsByLang: Record<"en" | "id", Post[]>;
+}) {
   const { language, messages } = useLanguage();
+  const posts = postsByLang[language];
   const [active, setActive] = useState<string | null>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const words = messages.journals.heading.split(" ");

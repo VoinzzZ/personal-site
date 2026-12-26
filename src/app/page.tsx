@@ -1,24 +1,21 @@
 import fs from "fs";
 import path from "path";
-import { cookies } from "next/headers";
 import HeroSection from "@/components/sections/HeroSection";
 import AboutSection from "@/components/sections/AboutSection";
 import CareersSection from "@/components/sections/CareersSection";
 import JournalsSection from "@/components/sections/JournalsSection";
 import ContactSection from "@/components/sections/ContactSection";
-import FallingNameSection from "@/components/sections/FallingNameSection";
-import { getPosts } from "@/lib/blog";
-import type { Language } from "@/i18n/translations";
+import dynamic from "next/dynamic";
 
-export default async function Home() {
-  const cookieStore = await cookies();
-  const language: Language =
-    cookieStore.get("preferred-language")?.value === "id" ? "id" : "en";
+const FallingNameSection = dynamic(
+  () => import("@/components/sections/FallingNameSection"),
+);
+import { getPostListsByLang } from "@/lib/blog";
 
-  // Read posts on the server so the homepage doesn't wait on /api/posts (TTFB)
-  const posts = getPosts(language)
-    .slice(0, 3)
-    .map(({ metadata, slug }) => ({ metadata, slug }));
+export default function Home() {
+  // Read posts on the server at build time; client picks the active language
+  const all = getPostListsByLang();
+  const postsByLang = { en: all.en.slice(0, 3), id: all.id.slice(0, 3) };
 
   const hasPortrait = fs.existsSync(
     path.join(process.cwd(), "public/images/profile.png")
@@ -34,7 +31,7 @@ export default async function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AboutSection hasPortrait={hasPortrait} />
           <CareersSection />
-          <JournalsSection posts={posts} />
+          <JournalsSection postsByLang={postsByLang} />
           <ContactSection />
           {/* Interactive Outro: Falling Alphabet Letter Name Physics */}
           <FallingNameSection />

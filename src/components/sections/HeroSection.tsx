@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import CodeParticles from "@/components/effects/CodeParticles";
+import dynamic from "next/dynamic";
+
+const CodeParticles = dynamic(() => import("@/components/effects/CodeParticles"), { ssr: false });
 
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, FileText, Mail } from "lucide-react";

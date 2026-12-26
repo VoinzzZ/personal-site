@@ -8,8 +8,13 @@ import type { BlogPost } from "@/lib/blog";
 
 type PostListItem = Pick<BlogPost, "metadata" | "slug">;
 
-export default function JournalsPageContent({ posts }: { posts: PostListItem[] }) {
-  const { messages } = useLanguage();
+export default function JournalsPageContent({
+  postsByLang,
+}: {
+  postsByLang: Record<"en" | "id", PostListItem[]>;
+}) {
+  const { messages, language } = useLanguage();
+  const posts = postsByLang[language];
 
   return (
     <section className="min-h-screen py-10 sm:py-20 px-4">

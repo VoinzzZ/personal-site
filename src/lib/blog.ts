@@ -77,3 +77,9 @@ export function findPostBySlug(slug: string, language: Language = "en"): BlogPos
   if (fs.existsSync(fallback)) return readMDXFile(fallback);
   return null;
 }
+
+export function getPostListsByLang() {
+  const list = (lang: "en" | "id") =>
+    getPosts(lang).map(({ metadata, slug }) => ({ metadata, slug }));
+  return { en: list("en"), id: list("id") };
+}

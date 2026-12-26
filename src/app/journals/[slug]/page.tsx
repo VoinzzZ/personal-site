@@ -30,8 +30,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
 
   return {
-    title: `${post.metadata.title} — Journals`,
+    title: post.metadata.title,
     description: post.metadata.summary,
+    openGraph: {
+      type: "article",
+      title: post.metadata.title,
+      description: post.metadata.summary,
+      ...(post.metadata.image && { images: [post.metadata.image] }),
+    },
   };
 }
 

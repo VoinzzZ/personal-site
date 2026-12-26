@@ -1,4 +1,5 @@
 export const site = {
+  url: "https://antonykurniawan.is-a.dev",
   name: "Antony Kurniawan",
   title: "Software Engineer",
   tagline: "Building clean software architectures and engineering scalable backend systems.",
@@ -11,4 +12,4 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/antony-kurniawan",
   instagram: "https://www.instagram.com/voinz_/",
   discord: "https://discord.com/users/voinz",
-} as const;
+};

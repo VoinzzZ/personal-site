@@ -1,0 +1,73 @@
+---
+title: "Atisa: Rental Fleet Management App for AWG Trans Bandung"
+publishedAt: "2026-12-31"
+summary: "Freelance fullstack project: cross-platform fleet and order management app for a car rental business in Bandung, built with Flutter and Supabase. One codebase ships an admin dashboard, driver and checker mobile apps, and a public booking form behind one-time invite links, with push notifications and role-based access enforced by Postgres RLS."
+tag: "Fullstack"
+image: "/images/atisa-image/logo-atisa.png"
+site: "https://awg-trans-f664b.web.app"
+stack: [Flutter, Dart, Supabase, PostgreSQL, Firebase]
+---
+
+## Project Overview
+
+**Atisa** is a rental fleet management app built for **AWG Trans Bandung**, a car rental business. It replaces a spreadsheet and AppSheet workflow with a single **Flutter codebase** that targets Android, iOS and Web, backed by **Supabase** (Postgres, Auth, Storage). The web build is served from Firebase Hosting.
+
+It is a freelance project where I worked as the **fullstack developer**, handling roughly 95% of the codebase and the entire database: Flutter app, Supabase schema, RLS policies, migrations, push notifications and deployment. The UI follows a Figma design drawn for a 390pt phone screen. The mobile apps are the primary surface, and the web build keeps the same proportions instead of stretching to wide windows.
+
+Live app: [awg-trans-f664b.web.app](https://awg-trans-f664b.web.app)
+
+---
+
+## Key Features & Highlights
+
+### 1. Public Booking Form with One-Time Invite Links
+- Customers open an **invite link** and submit a rental request with no account needed.
+- Each link is single-use and expires, and an expired link lands on a dedicated screen.
+- Customers only choose a **model** (e.g. Avanza). Staff later assign the physical **unit** with its own plate, so the customer-facing and operational vocabularies stay separate.
+
+### 2. Admin Dashboard
+- **Pesanan (orders)** table with status, model, date and driver filters, search, pagination and a detail panel with order info, vehicle and finance tabs.
+- Booking to order is one flow: a request and a confirmed order are the same row, told apart by status, and confirming flips it in place.
+- Fleet, statistics, user management and settings, with a responsive layout that switches between a desktop sidebar and a mobile bottom bar at 900px.
+- Driver fee is subtracted from order profit, and a generated **PDF nota** is shared through the platform share sheet once the trip is completed.
+
+### 3. Driver App
+- Orders grouped by day, with **accept or decline** confirmation before anything is written.
+- A trip stepper through departure and return forms, plus expense logging with optional receipt photos.
+- Every read is limited to the driver's own trips.
+
+### 4. Checker App (Vehicle Inspection)
+- Open schedules shared by all checkers, with a **draft lock**: the first checker to start holds the inspection, and a draft untouched for 4 hours can be taken over.
+- A 24-item inspection form in four steps (physical condition, documents and equipment, photos, summary), with required explanations for problems and four side photos.
+- Results are labelled Aman, Perlu Perhatian or Tidak Aman, and a sent result can only be redone as a correction with a reason.
+- **Push notifications** for new and cancelled inspection schedules.
+
+### 5. Role-Based Access Enforced in the Database
+- Four roles: `superadmin`, `admin`, `driver` and `checker`, each with its own permission set in the app.
+- The same rules are enforced by **Row Level Security** policies keyed on the caller's role, so a login alone grants nothing.
+- Sensitive data, such as a customer's phone and price, stays out of reach of roles that do not need it. Checkers read through a `security definer` function that returns only what their screen draws.
+
+---
+
+## Technical Highlights
+
+- **One codebase, three targets:** Flutter for Android, iOS and Web, with `flutter_localizations` and `intl` for Indonesian formatting.
+- **Supabase backend:** Postgres with RLS, RPC functions, Auth and Storage buckets for avatars, receipts and inspection photos.
+- **Additive schema migrations:** the data model was aligned to the client's **ATISA 3.0** sheet without breaking existing data. Models accept both the old and new value spellings, so rows can be read either way mid-migration.
+- **Firebase** for hosting and push notifications through FCM.
+- **PDF generation** on the client with `pdf` and `printing`.
+- **Documentation in the repo:** setup, deploy, auth and roles, data model, RLS rules and design tokens, so the project stays maintainable.
+- **Release flow:** feature branches merged into `development`, with versioned releases.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Flutter, Dart |
+| Backend | Supabase (PostgreSQL, Auth, Storage, RLS, RPC) |
+| Notifications | Firebase Cloud Messaging |
+| Hosting | Firebase Hosting |
+| Documents | `pdf`, `printing` |
+| Design | Figma (390pt mobile-first) |

@@ -1,0 +1,73 @@
+---
+title: "Atisa: Aplikasi Manajemen Armada Rental untuk AWG Trans Bandung"
+publishedAt: "2026-12-31"
+summary: "Proyek freelance fullstack: aplikasi manajemen armada dan pesanan lintas platform untuk bisnis rental mobil di Bandung, dibangun dengan Flutter dan Supabase. Satu codebase menghasilkan dashboard admin, aplikasi driver dan checker di HP, serta form booking publik lewat link undangan sekali pakai, lengkap dengan push notification dan akses berbasis role yang ditegakkan oleh RLS Postgres."
+tag: "Fullstack"
+image: "/images/atisa-image/logo-atisa.png"
+site: "https://awg-trans-f664b.web.app"
+stack: [Flutter, Dart, Supabase, PostgreSQL, Firebase]
+---
+
+## Ringkasan Proyek
+
+**Atisa** adalah aplikasi manajemen armada rental yang dibangun untuk **AWG Trans Bandung**, bisnis rental mobil. Aplikasi ini menggantikan alur kerja spreadsheet dan AppSheet dengan satu **codebase Flutter** yang menargetkan Android, iOS, dan Web, dengan **Supabase** (Postgres, Auth, Storage) sebagai backend. Build web-nya disajikan lewat Firebase Hosting.
+
+Ini proyek freelance di mana saya berperan sebagai **fullstack developer**, menangani sekitar 95% codebase dan seluruh database: aplikasi Flutter, skema Supabase, policy RLS, migrasi, push notification, dan deployment. UI-nya mengikuti desain Figma yang digambar untuk layar HP 390pt. Aplikasi mobile adalah permukaan utamanya, sedangkan build web menjaga proporsi yang sama dan tidak ikut melebar di jendela lebar.
+
+Aplikasi live: [awg-trans-f664b.web.app](https://awg-trans-f664b.web.app)
+
+---
+
+## Fitur Utama
+
+### 1. Form Booking Publik dengan Link Undangan Sekali Pakai
+- Pelanggan membuka **link undangan** dan mengirim permintaan sewa tanpa perlu akun.
+- Tiap link hanya bisa dipakai sekali dan punya masa berlaku. Link kedaluwarsa diarahkan ke layar khusus.
+- Pelanggan hanya memilih **model** (misalnya Avanza). Staf yang kemudian menetapkan **unit** fisik dengan plat nomornya, jadi istilah untuk pelanggan dan istilah operasional tetap terpisah.
+
+### 2. Dashboard Admin
+- Tabel **Pesanan** dengan filter status, model, tanggal, dan driver, pencarian, pagination, serta panel detail berisi tab info pesanan, kendaraan, dan keuangan.
+- Booking dan order adalah satu alur: permintaan dan order terkonfirmasi adalah baris yang sama, dibedakan lewat status, dan konfirmasi cukup mengubah status di tempat.
+- Armada, statistik, manajemen pengguna, dan pengaturan, dengan layout responsif yang berganti antara sidebar desktop dan bottom bar mobile di lebar 900px.
+- Fee driver dikurangkan dari profit order, dan **nota PDF** dibuat lalu dibagikan lewat share sheet platform setelah perjalanan selesai.
+
+### 3. Aplikasi Driver
+- Pesanan dikelompokkan per hari, dengan konfirmasi **terima atau tolak** sebelum apa pun disimpan.
+- Stepper perjalanan lewat formulir berangkat dan pulang, plus pencatatan biaya dengan foto struk opsional.
+- Semua data yang dibaca dibatasi pada perjalanan milik driver itu sendiri.
+
+### 4. Aplikasi Checker (Inspeksi Kendaraan)
+- Jadwal terbuka untuk semua checker dengan **kunci draf**: checker yang mulai lebih dulu memegang inspeksinya, dan draf yang tidak disentuh 4 jam bisa diambil alih.
+- Formulir inspeksi 24 butir dalam empat langkah (kondisi fisik, dokumen dan perlengkapan, foto, ringkasan), dengan penjelasan wajib untuk tiap masalah dan empat foto sisi kendaraan.
+- Hasil diberi label Aman, Perlu Perhatian, atau Tidak Aman. Hasil yang sudah terkirim hanya bisa diulang sebagai koreksi dengan alasan.
+- **Push notification** untuk jadwal inspeksi baru dan yang dibatalkan.
+
+### 5. Akses Berbasis Role yang Ditegakkan di Database
+- Empat role: `superadmin`, `admin`, `driver`, dan `checker`, masing-masing dengan set izin sendiri di aplikasi.
+- Aturan yang sama ditegakkan oleh policy **Row Level Security** berdasarkan role pemanggil, jadi login saja tidak memberi akses apa pun.
+- Data sensitif seperti nomor telepon pelanggan dan harga tidak terjangkau role yang tidak membutuhkannya. Checker membaca lewat fungsi `security definer` yang hanya mengembalikan apa yang digambar layarnya.
+
+---
+
+## Sorotan Teknis
+
+- **Satu codebase, tiga target:** Flutter untuk Android, iOS, dan Web, dengan `flutter_localizations` dan `intl` untuk format Indonesia.
+- **Backend Supabase:** Postgres dengan RLS, fungsi RPC, Auth, dan bucket Storage untuk avatar, struk, dan foto inspeksi.
+- **Migrasi skema aditif:** model data diselaraskan ke sheet **ATISA 3.0** milik klien tanpa merusak data yang ada. Model menerima ejaan nilai lama maupun baru, jadi baris bisa dibaca dari keduanya selama masa migrasi.
+- **Firebase** untuk hosting dan push notification lewat FCM.
+- **Pembuatan PDF** di sisi klien dengan `pdf` dan `printing`.
+- **Dokumentasi di dalam repo:** setup, deploy, auth dan role, model data, aturan RLS, dan design token, supaya proyek tetap mudah dirawat.
+- **Alur rilis:** branch fitur di-merge ke `development`, dengan rilis ber-versi.
+
+---
+
+## Tech Stack
+
+| Layer | Teknologi |
+|---|---|
+| Frontend | Flutter, Dart |
+| Backend | Supabase (PostgreSQL, Auth, Storage, RLS, RPC) |
+| Notifikasi | Firebase Cloud Messaging |
+| Hosting | Firebase Hosting |
+| Dokumen | `pdf`, `printing` |
+| Desain | Figma (mobile-first 390pt) |
